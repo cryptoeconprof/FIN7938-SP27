@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 1. Asset Pricing Overview | [PDF](lecture-01.pdf) | [PDF](lecture-01-exercises.pdf) |
 | 2. The Fundamental Theorem of Asset Pricing | [PDF](lecture-02.pdf) | [PDF](lecture-02-exercises.pdf) |
-| 3. Consumption-Based Asset Pricing | [PDF](lecture-03.pdf) | Pending |
+| 3. Consumption-Based Asset Pricing | [PDF](lecture-03.pdf) | [PDF](lecture-03-exercises.pdf) |
 | 4. The Consumption CAPM | [PDF](lecture-04.pdf) | Pending |
 | 5. Equilibrium and No Arbitrage | [PDF](lecture-05.pdf) | Pending |
 | 6. Risk-Neutral Pricing | [PDF](lecture-06.pdf) | Pending |

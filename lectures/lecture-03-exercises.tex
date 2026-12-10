@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcounter{exercise}
+\newcommand{\exercise}{\refstepcounter{exercise}\par\medskip\textbf{Exercise~\theexercise.}\ }
+\newcommand{\CE}{\mathrm{CE}}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 3: Exercises}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+An investor's preferences pin down both the investor's willingness to shift consumption across dates and the investor's aversion to risk. Exercise~1 shows that, under standard preferences with CRRA period utility, a single parameter determines both. Exercises~2 and~3 then introduce the preferences of Epstein and Zin (1989), which add a second parameter, so that one parameter determines the willingness to shift consumption across dates and the other determines the aversion to risk.
+
+\textbf{Setting.} We use the two-period setting of Lecture 3. An investor consumes $c_t$ at $t$ and $c_{t+1}$ at $t+1$. Recall that standard preferences have a discount factor $\delta\in(0,1)$ and that CRRA period utility is
+\begin{equation}\label{eq:crra}
+  u(c) = \frac{c^{1-\gamma}-1}{1-\gamma},
+\end{equation}
+where we take $\gamma > 0$ and $\gamma \neq 1$. Except in Exercise~2, consumption growth is log-normal:
+\begin{equation}\label{eq:growth}
+  \Delta c_{t,t+1} = \ln\frac{c_{t+1}}{c_t} = g + \sigma_c\,\varepsilon_{t+1}, \qquad \varepsilon_{t+1}\sim N(0,1),
+\end{equation}
+where $g$ and $\sigma_c \ge 0$ are constants and $c_t$ is known at $t$. When $\sigma_c = 0$, consumption at $t+1$ is certain. Two assets are of interest: a risk-free asset with log return $r^{f}_{t,t+1} = \ln R^{f}_{t,t+1}$, and a \textbf{risky asset} that pays $c_{t+1}$ at $t+1$, as in Lucas (1978). The risky asset has price $P_t$ at $t$, so its gross return is $R_{t,t+1} = c_{t+1}/P_t$. The exercises use the following fact: if $w$ is normally distributed with mean $\bar{w}$ and variance $s^{2}$, then
+\begin{equation}\label{eq:lognormal}
+  \mathbb{E}\big[e^{w}\big] = e^{\bar{w} + s^{2}/2}.
+\end{equation}
+
+\exercise\label{ex:crra}
+This exercise determines how an investor with standard preferences and CRRA period utility trades off consumption across dates and across states.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item A higher risk-free rate makes consumption at $t+1$ cheaper relative to consumption at $t$, so the investor chooses higher consumption growth. The \textbf{elasticity of intertemporal substitution (EIS)} measures how strongly consumption growth responds. To isolate the trade-off between consumption at different dates from the trade-off between consumption in different states at $t+1$, the EIS is defined with consumption at $t+1$ certain:
+  \begin{equation}\label{eq:eis}
+    \text{EIS} = \frac{d\ln(c_{t+1}/c_t)}{d\ln R^{f}_{t,t+1}}.
+  \end{equation}
+  Determine the EIS.
+  \item Let $\sigma_c > 0$. A higher $\sigma_c$ makes consumption at $t+1$, and hence the risky asset's payoff, more dispersed across states. The risky asset's log risk premium, $\ln\mathbb{E}[R_{t,t+1}] - r^{f}_{t,t+1}$, is the compensation in expected return that the investor requires to bear this risk. Both assets pay at $t+1$, so the log risk premium reflects the trade-off between consumption in different states at $t+1$ rather than the trade-off between consumption at different dates. Determine how strongly the log risk premium responds to the variance of consumption growth:
+  \begin{equation}\label{eq:rp-slope}
+    \frac{d\big(\ln\mathbb{E}[R_{t,t+1}] - r^{f}_{t,t+1}\big)}{d\sigma_c^{2}}.
+  \end{equation}
+\end{enumerate}
+
+
+\exercise\label{ex:ez}
+Exercise~\ref{ex:crra} shows that CRRA preferences use one parameter for two distinct trade-offs. Epstein and Zin (1989) add a second parameter, so that the two trade-offs are controlled by different parameters. Stating these preferences requires the \textbf{certainty equivalent} $\CE_t$ of random consumption $c_{t+1}$, which is the certain consumption at $t+1$ that an investor with expected utility $\mathbb{E}[u(c_{t+1})]$ values as much as $c_{t+1}$. Formally, $\CE_t$ is defined by
+\begin{equation}\label{eq:ce-def}
+  u(\CE_t) = \mathbb{E}\big[u(c_{t+1})\big].
+\end{equation}
+Using the CRRA period utility of Equation~\eqref{eq:crra}, Equation~\eqref{eq:ce-def} gives
+\begin{equation}\label{eq:ce}
+  \CE_t = \Big(\mathbb{E}\big[c_{t+1}^{1-\gamma}\big]\Big)^{1/(1-\gamma)}.
+\end{equation}
+An investor with \textbf{Epstein--Zin preferences} values a consumption plan by
+\begin{equation}\label{eq:ez}
+  V_t = \Big[c_t^{1-1/\psi} + \delta\,\CE_t^{1-1/\psi}\Big]^{1/(1-1/\psi)}, \qquad \psi > 0,\ \psi\neq 1.
+\end{equation}
+These preferences handle the two trade-offs in separate steps. Risk enters only through the certainty equivalent, which collapses random consumption at $t+1$ into a certain amount. For a given dispersion of consumption, a higher $\gamma$ lowers that amount. The investor then compares two certain amounts, $c_t$ and $\CE_t$, and $\psi$ governs how readily the investor substitutes one for the other. Under CRRA preferences, by contrast, the curvature of the single period utility $u$ both penalizes dispersion across states and limits substitution across dates, so $\gamma$ governs both trade-offs. With more than two periods, the same construction applies at every date, so these preferences are called recursive.
+
+In this exercise, the investor solves the investor's problem of Lecture 3, with $S$ states at $t+1$, but maximizes $V_t$ instead of expected utility.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item Assume that the solution to the investor's problem is interior. Derive the SDF.
+  \item Show that the SDF reduces to the CRRA SDF of Lecture 3 when $\gamma = 1/\psi$.
+\end{enumerate}
+
+
+\exercise\label{ex:ez-prices}
+This exercise determines how an investor with Epstein--Zin preferences trades off consumption across dates and across states. Take the SDF of Exercise~\ref{ex:ez}(a) as given under the log-normal consumption growth of Equation~\eqref{eq:growth}, with $\CE_t$ given by Equation~\eqref{eq:ce}.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item Determine the EIS, defined in Equation~\eqref{eq:eis}.
+  \item Let $\sigma_c > 0$. Determine how strongly the risky asset's log risk premium responds to the variance of consumption growth, i.e., the derivative in Equation~\eqref{eq:rp-slope}.
+  \item Let consumption at $t+1$ be certain. Suppose the investor has wealth $W_t$ at $t$ and can save only through the risk-free asset, so that
+  \begin{equation}\label{eq:budget}
+    c_t + \frac{c_{t+1}}{R^{f}_{t,t+1}} = W_t.
+  \end{equation}
+  The ratio $c_{t+1}/c_t$ measures how the investor splits consumption between the two dates. How does $c_{t+1}/c_t$ vary with $\psi$? When does a higher $\psi$ raise $c_{t+1}/c_t$, when does it lower it, and why?
+  \item Continue with part~(c), and let $\delta = 1$, so that $V_t$ treats consumption at $t$ and at $t+1$ symmetrically. Does $\psi$ affect $c_{t+1}/c_t$ when $R^{f}_{t,t+1} = 1$? When $R^{f}_{t,t+1} > 1$, how does $\psi$ affect $c_{t+1}/c_t$, and why does $\psi$ matter even though $V_t$ treats the two dates symmetrically?
+  \item Continue with the setting of part~(c), and suppose that $\delta R^{f}_{t,t+1} > 1$, so that the risk-free return more than offsets the investor's impatience. Determine $c_t$ under CRRA preferences. Then let $\gamma\to 0$. What happens to the EIS and to $c_t$ under Epstein--Zin preferences and under CRRA preferences? Explain the CRRA result.
+  \item Consider an investor with Epstein--Zin preferences who is extremely willing to shift consumption across dates but whose aversion to risk is fixed. That is, let $\psi\to\infty$ with $\gamma$ fixed. As in part~(e), let $\delta R^{f}_{t,t+1} > 1$. What happens to the EIS, to $c_t$, and to the derivative in Equation~\eqref{eq:rp-slope}? How does this compare with an investor who has CRRA preferences and the same $\gamma$?
+\end{enumerate}
+
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Epstein, L.\ G., and S.\ E.\ Zin (1989). Substitution, risk aversion, and the temporal behavior of consumption and asset returns: A theoretical framework. \textit{Econometrica} 57.
+  \item Lucas, R.\ E.\ (1978). Asset prices in an exchange economy. \textit{Econometrica} 46.
+\end{description}
+}
+
+\end{document}
