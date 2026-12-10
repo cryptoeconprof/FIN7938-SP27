@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcounter{exercise}
+\newcommand{\exercise}{\refstepcounter{exercise}\par\medskip\textbf{Exercise~\theexercise.}\ }
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 4: Exercises}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+These exercises separate two ways in which an investor responds to volatility in consumption tomorrow. The first is \textbf{risk aversion}, which determines the premium the investor demands to bear consumption risk, that is, to hold an asset that pays more when consumption is high and less when consumption is low. The second is \textbf{prudence}, which determines how volatility changes the investor's valuation of consumption tomorrow relative to consumption today, the trade-off that the risk-free rate prices. A prudent investor values a certain unit of consumption tomorrow more when consumption tomorrow is more volatile, and so saves more and accepts a lower risk-free rate.
+
+\textbf{Setting.} We use the two-period setting of Lecture 3. Throughout, an investor has the standard preferences of Lecture 3, with period utility $u$ satisfying $u' > 0$. As per Lecture 3, the investor's SDF is $\Lambda_{t,t+1} = \delta\,u'(C_{t+1})/u'(C_t)$. Consumption today, $C_t$, is fixed. Tomorrow has two equally likely states, with consumption
+\begin{equation}\label{eq:two-state}
+  C_{t+1} = \bar{C} + \sigma \quad\text{or}\quad C_{t+1} = \bar{C} - \sigma, \qquad 0 \le \sigma < \bar{C}.
+\end{equation}
+The volatility $\sigma$ spreads consumption tomorrow without changing its mean $\bar{C}$. As per Lecture 1, the risk-free rate is $R^{f}_{t,t+1} = 1/\mathbb{E}_t[\Lambda_{t,t+1}]$, so
+\begin{equation}\label{eq:rf-u}
+  R^{f}_{t,t+1} = \frac{u'(C_t)}{\delta\,\mathbb{E}_t\big[u'(C_{t+1})\big]}.
+\end{equation}
+The numerator is the marginal utility of consumption today. The denominator is the value, in utility today, of a certain unit of consumption tomorrow.
+
+\exercise\label{ex:riskaversion}
+Consider a risky asset that pays $C_{t+1}$ at $t+1$. It has price $P_t$ at $t$, so its gross return is $R_{t,t+1} = C_{t+1}/P_t$. Let $\pi(\sigma) = \ln\mathbb{E}_t[R_{t,t+1}] - \ln R^{f}_{t,t+1}$ denote its log risk premium, as in Lecture 4.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item Determine $\pi(\sigma)$ in terms of marginal utility in the two states, $u'(\bar{C}+\sigma)$ and $u'(\bar{C}-\sigma)$.
+  \item We define the investor as \textbf{risk averse} if $\pi(\sigma) > 0$ for every $\sigma > 0$. Give a sufficient condition on $u$ for risk aversion.
+  \item We define the investor's \textbf{risk aversion at} $\bar{C}$ as the log risk premium per unit of variance of $C_{t+1}/\bar{C}$ as $\sigma$ becomes small:
+  \begin{equation}\label{eq:ra-def}
+    \lim_{\sigma \to 0}\,\frac{\pi(\sigma)}{\mathrm{Var}_t(C_{t+1}/\bar{C})}.
+  \end{equation}
+  Compute risk aversion at $\bar{C}$ in terms of the derivatives of $u$. This expression is the standard measure of risk aversion in economics, the coefficient of relative risk aversion of Pratt (1964) and Arrow (1965).
+  \item Determine risk aversion at $\bar{C}$ under the CRRA period utility of Lecture 4.
+\end{enumerate}
+
+
+\exercise\label{ex:prudence}
+This exercise traces the risk-free rate as the volatility $\sigma$ rises. Throughout, $u'' < 0$, so by Exercise~\ref{ex:riskaversion} the investor is risk averse.
+\begin{enumerate}[label=(\alph*), leftmargin=2em]
+  \item Let $u(C) = C - \tfrac{\alpha}{2}C^{2}$ with $\alpha > 0$, and suppose that $C_t$ and $\bar{C} + \sigma$ are below $1/\alpha$, so that $u' > 0$. How does $R^{f}_{t,t+1}$ change as a function of $\sigma$?
+  \item Let $u$ be the CRRA period utility of Lecture 4. How does $R^{f}_{t,t+1}$ change as a function of $\sigma$?
+  \item For a general period utility $u$, how does the expected marginal utility of consumption tomorrow, $\mathbb{E}_t[u'(C_{t+1})]$, change as a function of $\sigma$? Give a sufficient condition on $u$ under which it strictly increases in $\sigma$, one under which it strictly decreases in $\sigma$, and one under which it does not depend on $\sigma$.
+  \item For a general period utility $u$, how does $R^{f}_{t,t+1}$ change as a function of $\sigma$? We define \textbf{positive prudence} as the case in which $R^{f}_{t,t+1}$ strictly decreases in $\sigma$, \textbf{zero prudence} as the case in which $R^{f}_{t,t+1}$ does not depend on $\sigma$, and \textbf{negative prudence} as the case in which $R^{f}_{t,t+1}$ strictly increases in $\sigma$. Give a sufficient condition on $u$ for positive prudence, one for zero prudence, and one for negative prudence.
+\end{enumerate}
+
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Arrow, K.\ J.\ (1965). \textit{Aspects of the Theory of Risk-Bearing}. Helsinki: Yrj\"o Jahnssonin S\"a\"ati\"o.
+  \item Pratt, J.\ W.\ (1964). Risk aversion in the small and in the large. \textit{Econometrica} 32.
+\end{description}
+}
+
+\end{document}
