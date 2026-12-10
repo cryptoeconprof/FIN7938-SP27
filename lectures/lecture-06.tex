@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 6: Risk-Neutral Pricing}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Lectures 1 through 5 priced assets with the SDF, which values a payoff by weighting it state by state. This lecture shows that every such price can also be written as an expected payoff discounted at the risk-free rate, provided the expectation is computed under risk-adjusted probabilities. These risk-adjusted probabilities form the \textbf{risk-neutral measure}, denoted $\mathbb{Q}$. Risk-neutral pricing is the primary method in industry for pricing, and it is widely used in the academic literature, particularly for pricing derivatives and fixed income securities.
+
+\section*{Economic Setting}
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textit{Time and assets.} We price assets from date $t$ to date $t+1$. Assets are indexed by $i = 1, \dots, N$. Asset $i$ trades at price $P^{i}_t > 0$ at $t$. At $t+1$, it pays a random cash flow $\mathrm{CF}^{i}_{t+1}$ and trades at a random price $P^{i}_{t+1}$. A risk-free asset has gross return $R^{f}_{t,t+1}$ from $t$ to $t+1$, known at $t$.
+  \item \textit{Uncertainty.} We write $\mathbb{E}_t[\cdot]$ for expectations conditional on the information $\mathcal{F}_t$ available at $t$. These expectations use the \textbf{physical probabilities}, which are the probabilities that generate the data.
+  \item \textit{SDF.} The market admits no arbitrage. As per Lecture 2, a strictly positive SDF therefore exists. We write $\Lambda_{t,t+1}$ for such an SDF.
+\end{itemize}
+
+\section{The Risk-Neutral Measure}
+
+Recall from Lecture 1 that the SDF determines the risk-free return:
+\begin{equation}\label{eq:rf}
+  R^{f}_{t,t+1} = \frac{1}{\mathbb{E}_t\big[\Lambda_{t,t+1}\big]}.
+\end{equation}
+We now define the \textbf{risk-neutral measure}, denoted $\mathbb{Q}$. Conditional on the information at $t$, $\mathbb{Q}$ assigns probabilities to the outcomes at $t+1$ by reweighting the physical probabilities by $R^{f}_{t,t+1}\Lambda_{t,t+1}$. That is, for every event $A$ determined by the information at $t+1$,
+\begin{equation}\label{eq:q-def}
+  \mathbb{Q}(A) = \mathbb{E}_t\big[R^{f}_{t,t+1}\Lambda_{t,t+1}\,\mathbf{1}_A\big].
+\end{equation}
+Note that $\mathbb{Q}$ is a valid probability measure. It assigns positive probability to every event of positive physical probability because $R^{f}_{t,t+1}\Lambda_{t,t+1} > 0$, and Equations~\eqref{eq:rf} and~\eqref{eq:q-def} imply that it assigns probability one to the set of all outcomes.
+As with any probability measure, $\mathbb{Q}$ defines an expectation. For a payoff $X$ known at $t+1$, the expectation of $X$ under $\mathbb{Q}$ is
+\begin{equation}\label{eq:q-exp}
+  \mathbb{E}^{\mathbb{Q}}_t[X] = \int X \, d\mathbb{Q},
+\end{equation}
+so that the expectation under $\mathbb{Q}$ is an ordinary expectation, computed with the risk-neutral probabilities in place of the physical probabilities.
+
+Recall the FTAP from Lecture 1:
+\begin{equation}
+  P^{i}_t = \mathbb{E}_t\big[\Lambda_{t,t+1}\,\big(P^{i}_{t+1} + \mathrm{CF}^{i}_{t+1}\big)\big].
+  \tag{FTAP}\label{eq:ftap}
+\end{equation}
+Because $R^{f}_{t,t+1}$ is known at $t$, Equations~\eqref{eq:q-def} and~\eqref{eq:q-exp} imply that Equation~\eqref{eq:ftap} is equivalent to
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;P^{i}_t = \frac{1}{R^{f}_{t,t+1}}\,\mathbb{E}^{\mathbb{Q}}_t\big[P^{i}_{t+1} + \mathrm{CF}^{i}_{t+1}\big]\;}
+  \tag{RN}\label{eq:rn}
+\end{equation}
+}
+
+Note that Equation~\eqref{eq:rn} discounts cash flows at the risk-free rate. Risk is instead priced through $\mathbb{Q}$: by Equation~\eqref{eq:q-def}, $\mathbb{Q}$ reweights the probability of each outcome in proportion to the SDF.
+
+Equation~\eqref{eq:rn} also has a simple implication for expected returns. Dividing it by $P^{i}_t$, and writing $R^{i}_{t,t+1} = (P^{i}_{t+1} + \mathrm{CF}^{i}_{t+1})/P^{i}_t$ for the return on asset $i$, gives
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;\mathbb{E}^{\mathbb{Q}}_t\big[R^{i}_{t,t+1}\big] = R^{f}_{t,t+1}\;}
+  \tag{RN-R}\label{eq:rn-r}
+\end{equation}
+}
+
+Importantly, every asset earns the risk-free rate in expectation under $\mathbb{Q}$, whatever its risk.
+
+\section{Pricing Under $\mathbb{Q}$}
+
+Equation~\eqref{eq:rn-r} fixes every asset's expected return under $\mathbb{Q}$ at the risk-free rate. To price assets, one can therefore specify returns under $\mathbb{Q}$ directly, without specifying the SDF or investors' preferences. This feature underlies the prevalence of risk-neutral pricing in industry. Modeling investors' preferences can introduce model misspecification, and risk-neutral pricing avoids the potential for such misspecification. We illustrate the practical value of this approach by specifying conditionally log-normal returns under $\mathbb{Q}$ and then pricing a particular asset, a put option.
+
+Consider an asset that pays no cash flow at $t+1$, and drop the index $i$, so that its return is $R_{t,t+1} = P_{t+1}/P_t$. Write $R^{f}_{t,t+1} = e^{r^{f}_t}$, where $r^{f}_t$ is known at $t$. For exposition, we assume conditional log-normality under $\mathbb{Q}$, so that the log return is
+\begin{equation}\label{eq:q-dyn}
+  \ln R_{t,t+1} = \mu^{\mathbb{Q}}_t - \tfrac{1}{2}\sigma_t^{2} + \sigma_t\,\varepsilon^{\mathbb{Q}}_{t+1},
+\end{equation}
+where, conditional on $\mathcal{F}_t$, $\varepsilon^{\mathbb{Q}}_{t+1}$ is standard normal under $\mathbb{Q}$, and $\mu^{\mathbb{Q}}_t$ and $\sigma_t > 0$ are known at $t$. Recall from the Lecture 2 exercises that, if $w$ is normally distributed with mean $\bar{w}$ and variance $s^{2}$, then
+\begin{equation}\label{eq:lognormal}
+  \mathbb{E}\big[e^{w}\big] = e^{\bar{w} + s^{2}/2}.
+\end{equation}
+Equations~\eqref{eq:q-dyn} and~\eqref{eq:lognormal} imply $\mathbb{E}^{\mathbb{Q}}_t[R_{t,t+1}] = e^{\mu^{\mathbb{Q}}_t}$. We therefore call $\mu^{\mathbb{Q}}_t$ the \textbf{drift} under $\mathbb{Q}$. Equation~\eqref{eq:rn-r} then gives
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:muq}
+  \boxed{\;\mu^{\mathbb{Q}}_t = r^{f}_t\;}
+\end{equation}
+}
+
+The drift under $\mathbb{Q}$ is therefore known. Only the volatility $\sigma_t$ must be specified, and neither the SDF nor investors' preferences enter. Note that the mean log return under $\mathbb{Q}$ is $r^{f}_t - \tfrac{1}{2}\sigma_t^{2}$, which lies below $r^{f}_t$. Equation~\eqref{eq:rn-r} sets the expected gross return, not the expected log return, equal to the risk-free return.
+
+\subsection*{Example: Pricing a Put Option}
+
+A European \textbf{put option} with strike $K$ and maturity $t+1$ gives its holder the right, but not the obligation, to sell the asset at the price $K$ at $t+1$. The put is itself an asset, which pays the cash flow
+\begin{equation}\label{eq:put-payoff}
+  (K - P_{t+1})^{+} = \max\{K - P_{t+1},\, 0\}
+\end{equation}
+at $t+1$ and nothing thereafter. Equations~\eqref{eq:rn} and~\eqref{eq:put-payoff} give its price:
+\begin{equation}\label{eq:put-rn}
+  \mathrm{Put}_t = e^{-r^{f}_t}\,\mathbb{E}^{\mathbb{Q}}_t\big[(K - P_{t+1})^{+}\big].
+\end{equation}
+Equations~\eqref{eq:q-dyn} and~\eqref{eq:muq} imply
+\begin{equation}\label{eq:pnext}
+  P_{t+1} = P_t\exp\big(r^{f}_t - \tfrac{1}{2}\sigma_t^{2} + \sigma_t\,\varepsilon^{\mathbb{Q}}_{t+1}\big),
+\end{equation}
+so the put pays off exactly when $\varepsilon^{\mathbb{Q}}_{t+1} < -d_2$, where
+\begin{equation}\label{eq:d}
+  d_1 = \frac{\ln(P_t/K) + r^{f}_t + \tfrac{1}{2}\sigma_t^{2}}{\sigma_t},
+  \qquad
+  d_2 = d_1 - \sigma_t.
+\end{equation}
+For $Z$ standard normal and constants $b$ and $z$,
+\begin{equation}\label{eq:truncated}
+  \mathbb{E}\big[e^{bZ}\,\mathbf{1}\{Z < z\}\big] = e^{b^{2}/2}\,\Phi(z - b),
+\end{equation}
+where $\Phi$ is the standard normal distribution function. Equations~\eqref{eq:put-rn}, \eqref{eq:pnext}, \eqref{eq:d}, and~\eqref{eq:truncated}, the last applied with $b = 0$ and with $b = \sigma_t$, imply
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:put}
+  \boxed{\;\mathrm{Put}_t = K e^{-r^{f}_t}\,\Phi(-d_2) - P_t\,\Phi(-d_1)\;}
+\end{equation}
+}
+
+Equation~\eqref{eq:put} is the Black--Scholes put formula (Black and Scholes, 1973). Note that pricing the put requires neither investors' preferences nor the physical probabilities directly: only their effect on prices matters, and the risk-neutral measure captures that effect.
+
+\section{Physical and Risk-Neutral Dynamics}
+
+Pricing requires only the dynamics under $\mathbb{Q}$, but economists are often interested in the physical dynamics, which generate the data. This makes it important to understand how the physical probabilities relate to the risk-neutral measure. We use the superscript $\mathbb{P}$ for objects defined under the physical probabilities and the superscript $\mathbb{Q}$ for objects defined under the risk-neutral measure. For exposition, we assume conditional log-normality under the physical probabilities, so that the log return of the asset is
+\begin{equation}\label{eq:p-dyn}
+  \ln R_{t,t+1} = \mu^{\mathbb{P}}_t - \tfrac{1}{2}\sigma_t^{2} + \sigma_t\,\varepsilon^{\mathbb{P}}_{t+1},
+\end{equation}
+where, conditional on $\mathcal{F}_t$, $\varepsilon^{\mathbb{P}}_{t+1}$ is standard normal under the physical probabilities, and $\mu^{\mathbb{P}}_t$ is known at $t$. By Equation~\eqref{eq:lognormal}, $\mathbb{E}_t[R_{t,t+1}] = e^{\mu^{\mathbb{P}}_t}$, so $\mu^{\mathbb{P}}_t$ is the drift under the physical probabilities. Also for exposition, we assume that the SDF is conditionally log-normal:
+\begin{equation}\label{eq:ln-sdf}
+  \ln\Lambda_{t,t+1} = -\alpha_t - \lambda_t\,\varepsilon^{\mathbb{P}}_{t+1},
+\end{equation}
+where $\alpha_t$ and the \textbf{price of risk} $\lambda_t$ are known at $t$. Equations~\eqref{eq:rf}, \eqref{eq:lognormal}, and~\eqref{eq:ln-sdf} imply
+\begin{equation}\label{eq:alpha}
+  \alpha_t = r^{f}_t + \tfrac{1}{2}\lambda_t^{2}.
+\end{equation}
+
+Equations~\eqref{eq:q-def}, \eqref{eq:ln-sdf}, and~\eqref{eq:alpha} imply that $\mathbb{Q}$ reweights each outcome by $R^{f}_{t,t+1}\Lambda_{t,t+1} = e^{-\lambda_t\varepsilon^{\mathbb{P}}_{t+1} - \lambda_t^{2}/2}$. Under the physical probabilities, $\varepsilon^{\mathbb{P}}_{t+1}$ has the standard normal density $\phi(z) = (2\pi)^{-1/2}e^{-z^{2}/2}$. Its density $\phi^{\mathbb{Q}}$ under $\mathbb{Q}$ is $\phi$ reweighted in this way, and completing the square in the exponent gives
+\begin{equation}\label{eq:q-density}
+  \phi^{\mathbb{Q}}(z) = \phi(z)\,e^{-\lambda_t z - \lambda_t^{2}/2} = \phi(z + \lambda_t).
+\end{equation}
+Equation~\eqref{eq:q-density} shows that, under $\mathbb{Q}$, the physical shock plus the price of risk, $\varepsilon^{\mathbb{P}}_{t+1} + \lambda_t$, is standard normal. We therefore define a mean-zero shock under $\mathbb{Q}$ as
+\begin{equation}\label{eq:shift}
+  \varepsilon^{\mathbb{Q}}_{t+1} = \varepsilon^{\mathbb{P}}_{t+1} + \lambda_t.
+\end{equation}
+Substituting Equation~\eqref{eq:shift} into Equation~\eqref{eq:p-dyn} gives
+\begin{equation}\label{eq:p-dyn-q}
+  \ln R_{t,t+1} = \big(\mu^{\mathbb{P}}_t - \sigma_t\lambda_t\big) - \tfrac{1}{2}\sigma_t^{2} + \sigma_t\,\varepsilon^{\mathbb{Q}}_{t+1}.
+\end{equation}
+Equation~\eqref{eq:p-dyn-q} has the form of Equation~\eqref{eq:q-dyn}, so the term in parentheses is the drift under $\mathbb{Q}$:
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:girsanov}
+  \boxed{\;\mu^{\mathbb{Q}}_t = \mu^{\mathbb{P}}_t - \sigma_t\lambda_t\;}
+\end{equation}
+}
+
+Equation~\eqref{eq:girsanov} shows how the risk-neutral measure incorporates the pricing of risk. Relative to the physical probabilities, $\mathbb{Q}$ lowers the asset's drift by $\sigma_t\lambda_t$, the product of the \textbf{quantity of risk} the asset carries, $\sigma_t$, and the price of that risk, $\lambda_t$. Under $\mathbb{Q}$, an asset's expected payoff therefore falls with both the quantity of risk it carries and the price of that risk.
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Black, F., and M.\ Scholes (1973). The pricing of options and corporate liabilities. \textit{Journal of Political Economy} 81.
+\end{description}
+}
+
+\end{document}

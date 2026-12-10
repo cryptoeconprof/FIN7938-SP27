@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcounter{exercise}
+\newcommand{\exercise}{\refstepcounter{exercise}\par\medskip\textbf{Exercise~\theexercise.}\ }
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 7: Exercises}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Continuous-time models are common in finance, particularly in the study of how a firm's credit and its equity relate to one another. These exercises use such a model to determine the volatility of a firm's equity in terms of the volatility of its assets. Doing so requires Itô's lemma, which describes how a smooth function of a Brownian motion changes over time. The exercises therefore first derive Itô's lemma and then use it to compute the volatility of equity.
+
+\textbf{Setting.} $\mathbb{E}_t[\cdot]$ denotes the expectation conditional on information at $t$. $B_t$ is a standard Brownian motion: its path is continuous, and its change over any interval of length $h$ is normally distributed with mean zero and variance $h$, independent of all information at the start of the interval. A firm's assets have value $A_t > 0$, and the log asset value $x_t = \ln A_t$ satisfies, for every $\delta > 0$,
+\begin{equation}\label{eq:dyn}
+  x_{t+\delta} - x_t = \mu\,\delta + \sigma^{A}\,(B_{t+\delta} - B_t),
+\end{equation}
+where the drift $\mu$ and the asset volatility $\sigma^{A} > 0$ are constants. The change in log asset value over any interval of length $\delta$ is therefore normally distributed with mean $\mu\delta$ and variance $(\sigma^{A})^{2}\delta$, independent of all information at the start of the interval. The firm's equity has price $E_t = E(A_t) > 0$, so that the log price of equity is a function of the log asset value:
+\begin{equation}\label{eq:log-equity}
+  \ln E_t = f(x_t), \qquad f(x) = \ln E\big(e^{x}\big),
+\end{equation}
+where $f$ is infinitely differentiable. For exposition, we also assume that its second derivative $f''$ is bounded.
+
+\exercise\label{ex:resid}
+Write $\Delta x = x_{t+\delta} - x_t$, and define the residual of a second-order expansion of $f$ over $[t, t+\delta]$ as
+\begin{equation}\label{eq:resid}
+  R_{t,t+\delta} = f(x_{t+\delta}) - f(x_t) - f'(x_t)\,\Delta x - \frac{1}{2}f''(x_t)\,(\Delta x)^{2}.
+\end{equation}
+Show that there exists $K_{t,t+\delta} < \infty$ such that $|R_{t,t+\delta}| \le K_{t,t+\delta}\,|\Delta x|^{3}$, and characterize $K_{t,t+\delta}$ in terms of $f$ and the path of $x$ over $[t, t+\delta]$.
+
+
+\exercise\label{ex:telescope}
+Split $[t, t+\delta]$ into $n$ subintervals of length $h = \delta/n$, with endpoints $s_i = t + ih$ for $i = 0, 1, \ldots, n$, and write $\Delta x_i = x_{s_{i+1}} - x_{s_i}$. Show that the change in the log price of equity over $[t, t+\delta]$ is the sum of a first-order term, a second-order term, and residuals:
+\begin{equation}\label{eq:telescope}
+  f(x_{t+\delta}) - f(x_t) = \sum_{i=0}^{n-1} f'(x_{s_i})\,\Delta x_i + \frac{1}{2}\sum_{i=0}^{n-1} f''(x_{s_i})\,(\Delta x_i)^{2} + \sum_{i=0}^{n-1} R_{s_i,s_{i+1}}.
+\end{equation}
+Then use Exercise~\ref{ex:resid} to show that there exists $J_{t,t+\delta} < \infty$, which does not depend on $n$, such that
+\begin{equation}\label{eq:resid-bound}
+  \Big|\sum_{i=0}^{n-1} R_{s_i,s_{i+1}}\Big| \le J_{t,t+\delta} \sum_{i=0}^{n-1} |\Delta x_i|^{3},
+\end{equation}
+and characterize $J_{t,t+\delta}$ in terms of $f$ and the path of $x$ over $[t, t+\delta]$.
+
+
+\exercise\label{ex:quadratic}
+Write $\Delta B_i = B_{s_{i+1}} - B_{s_i}$. Let $g$ be a continuous function with $|g(x)| \le C$ for all $x$, and write $g_i = g(x_{s_i})$, which is known at $s_i$. Show that the weighted sum of squared changes in log asset value converges in probability to a $dt$ integral as $n \to \infty$:
+\begin{equation}\label{eq:qv}
+  \sum_{i=0}^{n-1} g_i\,(\Delta x_i)^{2} \xrightarrow{p} (\sigma^{A})^{2}\int_t^{t+\delta} g(x_s)\,ds.
+\end{equation}
+(Hint: show that $\mathbb{E}_t\big[\big(\sum_{i} g_i\,\big((\Delta x_i)^{2} - (\sigma^{A})^{2}h\big)\big)^{2}\big]$ converges to zero, using $\mathbb{E}[(\Delta B_i)^{3}] = 0$ and $\mathbb{E}[(\Delta B_i)^{4}] = 3h^{2}$, and then apply Chebyshev's inequality.)
+
+\textit{Optional.} Does your argument rely on $g$ being bounded? Show that Equation~\eqref{eq:qv} holds for every continuous $g$, bounded or not. (Hint: consider the event that $|x_s| \le M$ for all $s \in [t, t+\delta]$.)
+
+
+\exercise\label{ex:vanish}
+Show that the residuals in Equation~\eqref{eq:telescope} vanish as the subintervals shrink:
+\begin{equation}\label{eq:resid-lim}
+  \sum_{i=0}^{n-1} R_{s_i,s_{i+1}} \xrightarrow{p} 0.
+\end{equation}
+
+
+\exercise\label{ex:ito}
+For a process $y_s$ that is known at $s$ and continuous in $s$, the \textbf{Itô integral} $\int_t^{t+\delta} y_s\,dB_s$ is the limit in probability, as $n \to \infty$, of sums that weight each change in $B$ by a quantity known at the start of the change:
+\begin{equation}\label{eq:ito-int}
+  \sum_{i=0}^{n-1} y_{s_i}\,\Delta B_i \xrightarrow{p} \int_t^{t+\delta} y_s\,dB_s.
+\end{equation}
+Show that the first-order term in Equation~\eqref{eq:telescope} converges in probability to a sum of two integrals:
+\begin{equation}\label{eq:first}
+  \sum_{i=0}^{n-1} f'(x_{s_i})\,\Delta x_i \xrightarrow{p} \mu\int_t^{t+\delta} f'(x_s)\,ds + \sigma^{A}\int_t^{t+\delta} f'(x_s)\,dB_s.
+\end{equation}
+Then combine Exercises~\ref{ex:telescope}, \ref{ex:quadratic}, and~\ref{ex:vanish} with Equation~\eqref{eq:first} to write $f(x_{t+\delta}) - f(x_t)$ in terms of integrals over $[t, t+\delta]$, and state the corresponding change over an instant, $d f(x_t)$. This formula is \textbf{Itô's lemma}. In what probabilistic sense does it hold? Does it hold on every path of $B$?
+
+
+\exercise\label{ex:lm}
+Compute the volatility of equity, $\sigma^{E}_t$, which is the instantaneous volatility of the log price of equity, $\ln E_t$.
+
+
+\end{document}

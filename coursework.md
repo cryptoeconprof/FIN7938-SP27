@@ -1,0 +1,30 @@
+# Coursework and assigned papers
+
+**Reader:** students
+
+See *Evaluation*, *Key Dates*, and *Use of Artificial Intelligence* in the [syllabus](syllabus/syllabus.pdf) for the course requirements and policies.
+
+## Exercise presentations
+
+Find the prompts in the [lecture index](lectures/README.md). Present solutions to the previous lecture’s exercises in the first half of the next instructor lecture class. Prepare to explain your reasoning without assistance.
+
+## Student lectures
+
+Each student presents two papers as part of a team. Explain the main results, the methodology used to establish them, and how credible the results are. The [syllabus](syllabus/syllabus.pdf) lists the dates for each topic.
+
+| Topic | Papers |
+| --- | --- |
+| Long-Run Risk | [Bansal and Yaron (2004), *Risks for the Long Run*](https://doi.org/10.1111/j.1540-6261.2004.00670.x) · [Pohl, Schmedders, and Wilms (2018), *Higher Order Effects in Asset Pricing Models with Long-Run Risks*](https://doi.org/10.1111/jofi.12615) |
+| Equilibrium Economics | [Merton (1969), *Lifetime Portfolio Selection under Uncertainty*](https://doi.org/10.2307/1926560) · [Cox, Ingersoll, and Ross (1985), *An Intertemporal General Equilibrium Model of Asset Prices*](https://doi.org/10.2307/1911241) |
+| Stochastic Volatility | [Heston (1993), *A Closed-Form Solution for Options with Stochastic Volatility*](https://doi.org/10.1093/rfs/6.2.327) · [Engle and Siriwardane (2018), *Structural GARCH*](https://doi.org/10.1093/rfs/hhx099) |
+| Novel Frameworks | [Koijen and Yogo (2019), *A Demand System Approach to Asset Pricing*](https://doi.org/10.1086/701683) · [Dou, Goldstein, and Ji (2025), *AI-Powered Trading, Algorithmic Collusion, and Price Efficiency*](https://www.nber.org/papers/w34054) |
+
+For articles that require a subscription, see [UF Libraries’ off-campus access guide](https://uflib.ufl.edu/using-the-libraries/off-campus-access/).
+
+## Referee report
+
+Write an individual report on [Fuchs, Fukuda, and Neuhann (2026), *Demand-System Asset Pricing: Theoretical Foundations*](https://websfukuda.com/wp-content/uploads/2026/10/FFN_demand_2026_10_11.pdf). The report is due February 14, 2027.
+
+## Research paper and presentation
+
+Develop a consumption-based asset pricing model for perpetual futures, tokenized stocks, or prediction markets. Students on the same topic work together, with at most two students per topic. The model should be consistent with asset pricing foundations and yield testable implications. The paper is due February 21, 2027, and presentations are February 24, 2027.

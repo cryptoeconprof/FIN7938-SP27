@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 4: Consumption CAPM}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+As discussed in Lecture 3, consumption-based asset pricing assumes that investors choose their consumption and portfolios to maximize utility, and that utility depends on consumption. A consequence is that asset returns reflect consumption dynamics. The most prominent formalization of this point is the \textbf{Consumption Capital Asset Pricing Model (CCAPM)}. The CCAPM provides an economic framework for asset prices, but it does not hold up well to empirical scrutiny. Its main failure is known in the literature as the \textbf{Equity Premium Puzzle (EPP)}. This lecture covers both the CCAPM and the EPP. We focus on two insights:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{CCAPM:} Consumption-based asset pricing implies that an asset's risk premium depends on the covariance between its return and consumption growth.
+  \item \textbf{EPP:} The risk premia implied by foundational consumption-based models are far smaller than observed risk premia.
+\end{itemize}
+
+\section{Consumption CAPM}
+
+The CCAPM is a special case of the framework of Lecture 3. It adopts a specific form of standard preferences, CRRA, and it also imposes a specific assumption on the joint dynamics of consumption growth and asset returns. These restrictions are imposed to make the model empirically testable. We present the CCAPM as formulated by Hansen and Singleton (1983).
+
+\subsection{Primitives}
+\begin{itemize}[leftmargin=1.6em]
+  \item \textit{Preferences.} An investor with consumption $C_t$ at time $t$ has standard preferences with discount factor $\delta \in (0,1)$ and CRRA period utility
+  \begin{equation}\label{eq:crra}
+    u(c) = \frac{c^{1-\gamma} - 1}{1-\gamma}, \qquad \gamma > 0,
+  \end{equation}
+  with $u(c) = \ln c$ at $\gamma = 1$. The parameter $\gamma$ is the investor's \textit{risk aversion}.
+  \item \textit{Assets.} Asset $i$ has gross return $R^i_{t,t+1}$ from $t$ to $t+1$. The risk-free asset has gross return $R^f_{t,t+1}$, known at $t$.
+  \item \textit{Log notation.} Lowercase letters denote logs: consumption growth $\Delta c_{t,t+1} = \ln(C_{t+1}/C_t)$, the log return $r^i_{t,t+1} = \ln R^i_{t,t+1}$, and the log risk-free rate $r^f_{t,t+1} = \ln R^f_{t,t+1}$. We write $\mathbb{E}_t[\cdot]$, $\mathrm{Var}_t(\cdot)$, and $\mathrm{Cov}_t(\cdot,\cdot)$ for moments conditional on $\mathcal{F}_t$.
+  \item \textit{Distribution.} Conditional on $\mathcal{F}_t$, consumption growth $\Delta c_{t,t+1}$ and each log return $r^i_{t,t+1}$ are jointly normally distributed.
+\end{itemize}
+The distributional assumption is what makes the model tractable. It lets us use the following fact about normal random variables: if $w$ is normally distributed with mean $m$ and variance $v$, then
+\begin{equation}\label{eq:lognormal}
+  \mathbb{E}\big[e^{w}\big] = e^{m + v/2}.
+\end{equation}
+
+\subsection{The SDF}
+As per Lecture 3, standard preferences give the SDF $\Lambda_{t,t+1} = \delta\,u'(C_{t+1})/u'(C_t)$. Equation~\eqref{eq:crra} gives $u'(c) = c^{-\gamma}$, so
+\begin{equation}\label{eq:sdf}
+  \Lambda_{t,t+1} = \delta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma} = \exp\big(\ln\delta - \gamma\,\Delta c_{t,t+1}\big).
+\end{equation}
+Note that the SDF is high when consumption growth is low. This is because the period utility function exhibits diminishing marginal utility ($u'' < 0$), so marginal utility falls as consumption rises. The parameter $\gamma$ governs how strongly the SDF responds to consumption growth.
+
+\subsection{The Risk Premium}
+Recall from Lecture 1 that the FTAP can be written as
+\begin{equation}\label{eq:ftap-r}
+  1 = \mathbb{E}_t\big[\Lambda_{t,t+1}\,R^i_{t,t+1}\big] \qquad \text{for every asset } i.
+\end{equation}
+Using Equations~\eqref{eq:lognormal} and~\eqref{eq:sdf} to evaluate Equation~\eqref{eq:ftap-r} for asset $i$ and for the risk-free asset gives
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;\ln\mathbb{E}_t\big[R^i_{t,t+1}\big] - r^f_{t,t+1} = \gamma\,\mathrm{Cov}_t\big(\Delta c_{t,t+1},\, r^i_{t,t+1}\big)\;}
+  \tag{CCAPM}\label{eq:ccapm}
+\end{equation}
+}
+
+The central finding of the CCAPM is that an asset's \textit{log risk premium}, the left side of Equation~\eqref{eq:ccapm},\footnote{The left side equals $\ln\big(\mathbb{E}_t[R^i_{t,t+1}]/R^f_{t,t+1}\big)$. Write $\pi_t = \mathbb{E}_t[R^i_{t,t+1}] - R^f_{t,t+1}$ for the risk premium. Then $\ln\big(\mathbb{E}_t[R^i_{t,t+1}]/R^f_{t,t+1}\big) = \ln\big(1 + \pi_t/R^f_{t,t+1}\big) = \pi_t/R^f_{t,t+1} + o(\pi_t)$ as $\pi_t \to 0$. As the length of the period shrinks, $\pi_t \to 0$ and $R^f_{t,t+1} = 1 + o(1)$, so the left side equals $\pi_t + o(\pi_t)$: the risk premium plus a term that is negligible relative to it over short horizons.} is proportional to both risk aversion and the covariance of the asset's return with consumption growth. Assets whose returns covary positively with consumption growth pay little when consumption growth is low, which is exactly when investors value payoffs most. Investors therefore require a premium to hold them. Assets whose returns are high when consumption growth is low act as hedges and earn negative premia. Return volatility that is unrelated to consumption earns no premium.
+
+\subsection{The Risk-Free Rate}
+The derivation of Equation~\eqref{eq:ccapm} also applied Equation~\eqref{eq:ftap-r} to the risk-free asset. Because $R^f_{t,t+1}$ is known at $t$, that step gives $R^f_{t,t+1} = 1/\mathbb{E}_t[\Lambda_{t,t+1}]$. Evaluating $\mathbb{E}_t[\Lambda_{t,t+1}]$ with Equations~\eqref{eq:lognormal} and~\eqref{eq:sdf},
+\begin{equation}\label{eq:rf}
+  r^f_{t,t+1} = -\ln\delta + \gamma\,\mathbb{E}_t[\Delta c_{t,t+1}] - \tfrac12\gamma^2\,\mathrm{Var}_t(\Delta c_{t,t+1}).
+\end{equation}
+Each term reflects how much investors value a certain unit of consumption tomorrow, which is what the risk-free asset delivers.
+\begin{itemize}[leftmargin=1.6em]
+  \item \textit{Impatience} ($-\ln\delta$). A lower discount factor $\delta$ raises the risk-free rate. More impatient investors value tomorrow's consumption less, so they must be offered a higher rate to save.
+  \item \textit{Expected growth} ($\gamma\,\mathbb{E}_t[\Delta c_{t,t+1}]$). Higher expected consumption growth raises the risk-free rate. When consumption is expected to be higher tomorrow, diminishing marginal utility means investors value an additional unit of tomorrow's consumption less relative to today's, so they must be offered a higher rate to save.
+  \item \textit{Uncertainty} ($-\tfrac12\gamma^2\,\mathrm{Var}_t(\Delta c_{t,t+1})$). Higher variance of consumption growth lowers the risk-free rate. When tomorrow's consumption is more uncertain, a certain payoff is more valuable, so investors accept a lower rate.
+\end{itemize}
+
+\section{Equity Premium Puzzle}
+
+Mehra and Prescott (1985) test whether the CCAPM quantitatively matches equity return data. We use their annual U.S.\ data for 1889--1978, as summarized by Kocherlakota (1996).
+
+\subsection{Calibration}
+Table~\ref{tab:data} reports the relevant moments.\footnote{Kocherlakota (1996) reports moments of gross returns and growth rates rather than of their logs. At annual frequencies the two differ little, and we use the reported moments directly.}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lc}
+\hline
+Average real return on stocks & 7.0\% \\
+Average real return on Treasury bills & 1.0\% \\
+Equity premium & 6.0\% \\
+Volatility of stock returns & 16.6\% \\
+Volatility of consumption growth & 3.6\% \\
+Covariance of stock returns with consumption growth & 0.00219 \\
+Correlation of stock returns with consumption growth & 0.37 \\
+\hline
+\end{tabular}
+\caption{U.S.\ annual data, 1889--1978 (Kocherlakota, 1996, Table 1).}
+\label{tab:data}
+\end{table}
+
+By Equation~\eqref{eq:ccapm}, the equity premium equals $\gamma$ multiplied by the covariance of stock returns with consumption growth, $0.00219$. Mehra and Prescott (1985) survey estimates of risk aversion from a range of settings, finding that most estimates lie between one and two. In this range, the CCAPM implies a premium of at most $0.44$ percent. This is far below the observed premium of $6.0$ percent. The inability of the CCAPM to match the observed equity premium is known as the \textbf{Equity Premium Puzzle (EPP)}.
+
+\subsection{Why Consumption Falls Short}
+Write the covariance in Equation~\eqref{eq:ccapm} as $\mathrm{Cov}_t(\Delta c_{t,t+1}, r^i_{t,t+1}) = \rho\,\sigma_c\,\sigma_i$, where $\rho$ is the correlation and $\sigma_c$ and $\sigma_i$ are the volatilities of consumption growth and of the asset's return. Equation~\eqref{eq:ccapm} becomes
+\begin{equation}\label{eq:decomp}
+  \ln\mathbb{E}_t[R^i_{t,t+1}] - r^f_{t,t+1} = \gamma\,\rho\,\sigma_c\,\sigma_i.
+\end{equation}
+By Equation~\eqref{eq:sdf}, $\gamma\,\sigma_c$ is the volatility of the log SDF. Because $\rho \le 1$, Equation~\eqref{eq:decomp} implies that an asset's log risk premium is at most the volatility of the log SDF multiplied by the volatility of the asset's return. That is, Equation~\eqref{eq:decomp} shows that the CCAPM needs two features from consumption: it must be volatile, and it must be highly correlated with returns. The data deliver neither.
+\begin{itemize}[leftmargin=1.6em]
+  \item \textit{Consumption is smooth.} Even with perfect correlation, matching the observed premium requires $\gamma = 0.060/(0.036 \times 0.166)$, approximately $10$.
+  \item \textit{Consumption is weakly correlated with returns.} At the observed correlation of $0.37$, it requires $\gamma = 0.060/0.00219$, approximately $27$.
+\end{itemize}
+Hansen and Jagannathan (1991) show that this implication extends beyond the CCAPM: in any model, an asset can earn a large premium only if the SDF is volatile and highly correlated with the asset's return. The CCAPM builds its SDF from current consumption growth alone, and measured consumption growth meets neither requirement. The puzzle therefore lies less in the value of $\gamma$ than in this narrow focus on current consumption growth.
+
+\subsection{Proposed Explanations}
+Three prominent lines of research propose explanations. Each remains largely consumption based, but each lets the SDF depend on more than current consumption growth.
+\begin{itemize}[leftmargin=1.6em]
+  \item \textit{Habit formation} (Campbell and Cochrane, 1999). Investors judge consumption relative to a habit level formed by past consumption. In downturns, consumption approaches that habit, implying that marginal utility becomes far more volatile than consumption itself.
+  \item \textit{Long-run risks} (Bansal and Yaron, 2004). Consumption growth contains a small but persistent component, so a shock to it shifts consumption for many years and changes the long-run outlook substantially. Investors have recursive preferences, under which marginal utility today depends on this long-run outlook and not only on next period's consumption. Stock prices fall when the outlook worsens, precisely when marginal utility rises, so investors require a large premium to hold stocks.
+  \item \textit{Rare disasters} (Barro, 2006). Consumption occasionally collapses in rare events such as wars and depressions. Stocks fall sharply in these events, when marginal utility is very high. In turn, even a small probability of disaster raises the equity premium substantially.
+\end{itemize}
+
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Bansal, R., and A.\ Yaron (2004). Risks for the long run: A potential resolution of asset pricing puzzles. \textit{Journal of Finance} 59.
+  \item Barro, R.\ J.\ (2006). Rare disasters and asset markets in the twentieth century. \textit{Quarterly Journal of Economics} 121.
+  \item Campbell, J.\ Y., and J.\ H.\ Cochrane (1999). By force of habit: A consumption-based explanation of aggregate stock market behavior. \textit{Journal of Political Economy} 107.
+  \item Hansen, L.\ P., and R.\ Jagannathan (1991). Implications of security market data for models of dynamic economies. \textit{Journal of Political Economy} 99.
+  \item Hansen, L.\ P., and K.\ J.\ Singleton (1983). Stochastic consumption, risk aversion, and the temporal behavior of asset returns. \textit{Journal of Political Economy} 91.
+  \item Kocherlakota, N.\ R.\ (1996). The equity premium: It's still a puzzle. \textit{Journal of Economic Literature} 34.
+  \item Mehra, R., and E.\ C.\ Prescott (1985). The equity premium: A puzzle. \textit{Journal of Monetary Economics} 15.
+\end{description}
+}
+
+\end{document}

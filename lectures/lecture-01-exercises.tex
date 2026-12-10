@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcounter{exercise}
+\newcommand{\exercise}{\refstepcounter{exercise}\par\medskip\textbf{Exercise~\theexercise.}\ }
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 1: Exercises}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Much of empirical asset pricing assumes that the conditional expected excess return of an asset is the product of \textit{quantities of risk} and \textit{prices of risk}:
+\begin{equation}\label{eq:linear-rpm}
+  \mathbb{E}\big[\,R^{i}_{t,t+1}\,\big|\,\mathcal{F}_t\,\big] - R^{f}_{t,t+1} = \beta_{i,t}^{\top}\,\lambda_t,
+  \qquad
+  \beta_{i,t} = \mathrm{Var}\!\left(f_{t+1}\mid\mathcal{F}_t\right)^{-1}\mathrm{Cov}\!\left(f_{t+1},\, R^{i}_{t,t+1}\mid\mathcal{F}_t\right).
+\end{equation}
+where the quantity of risk $\beta_{i,t}$ arises from a projection of the asset's return on economic risk factors $f_{t+1}$. These exercises explain the theoretical underpinnings of this approach to empirical asset pricing.
+
+\exercise\label{ex:traded}
+Take Equation~\eqref{eq:linear-rpm} as given for every asset. Assume that every factor is traded. That is, the $k$-th factor is the return on a traded portfolio, $f_{k,t+1} = R^{k}_{t,t+1}$. What is the price of risk $\lambda_{k,t}$ associated with each factor?
+
+
+\exercise\label{ex:capm}
+Continue to take Equation~\eqref{eq:linear-rpm} as given. Assume that there is a single factor and that it is the market return, $f_{t+1} = R^{m}_{t,t+1}$. What is the resulting pricing equation?
+
+
+\exercise\label{ex:capm-sdf}
+Exercises~\ref{ex:traded} and~\ref{ex:capm} take Equation~\eqref{eq:linear-rpm} as given. This exercise does not assume Equation~\eqref{eq:linear-rpm}. What SDF implies the pricing equation found in Exercise~\ref{ex:capm}?
+
+
+\exercise\label{ex:ols}
+Suppose the SDF takes the form found in Exercise~\ref{ex:capm-sdf}. Is this sufficient for the OLS estimator of the slope in a time-series regression of the excess return $R^{i}_{t,t+1} - R^{f}_{t,t+1}$ on the excess market return $R^{m}_{t,t+1} - R^{f}_{t,t+1}$ to be a consistent estimator of the asset's beta in Exercise~\ref{ex:capm}?
+
+
+\end{document}

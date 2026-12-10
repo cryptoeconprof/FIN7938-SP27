@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{float}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 7: Credit and Equity Markets}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Lectures 1 through 6 developed the general asset pricing framework, culminating in risk-neutral pricing. This lecture uses the risk-neutral framework to price a firm's debt and equity. In doing so, the framework reveals the structure that links the two claims, namely that both are derivatives on the same underlying assets. Building on this insight, we establish the \textbf{leverage effect}, whereby equity is a levered position on the firm's assets, implying that its volatility rises when its value falls. This provides an economic explanation for \textbf{asymmetric volatility}, the tendency of equity volatility to rise more after price declines than after price increases.
+
+\section*{Economic Setting}
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textit{Assets.} The firm's assets have market value $A_t$ at date $t$. The firm pays no cash flows to its claimholders before date $T$.
+  \item \textit{Debt.} The firm is obligated to pay its debt holders the amount $F > 0$ at date $T$, and nothing before. We write $D_t$ for the market value of the debt and $\tau = T - t$ for the time to maturity.
+  \item \textit{Equity.} Equity is the residual claim on the assets. Its market value is
+  \begin{equation}\label{eq:residual}
+    E_t = A_t - D_t.
+  \end{equation}
+  \item \textit{Risk-free rate.} The risk-free rate is constant, with $R^{f}_{t,t+1} = e^{r^{f}}$.
+\end{itemize}
+
+For exposition, we assume that, under $\mathbb{Q}$, the log asset return to maturity is normal with constant volatility $\sigma^{A} > 0$. Since debt and equity are both traded, Equation~\eqref{eq:residual} implies that the firm's assets are also traded. In turn, as per Lecture 6, the expected return on the firm's assets under $\mathbb{Q}$ is the risk-free rate. Therefore
+\begin{equation}\label{eq:q-assets}
+  \ln\frac{A_T}{A_t} \sim N\Big(\big(r^{f} - \tfrac{1}{2}(\sigma^{A})^{2}\big)\tau,\; (\sigma^{A})^{2}\tau\Big).
+\end{equation}
+
+\section{Credit Markets}
+
+\subsection{Pricing Debt}
+
+Recall that $T$ is the maturity of the firm's debt, at which date the debt holders are owed $F$. Accordingly, if $A_T \ge F$, the firm pays the debt holders $F$ in full. If instead $A_T < F$, the firm defaults and the debt holders receive the assets, $A_T$. The payoff to debt is thus
+\begin{equation}\label{eq:debt-payoff}
+  D_T = \min\{A_T,\, F\} = F - (F - A_T)^{+}.
+\end{equation}
+Recall from Lecture 6 that a European put option gives its holder the right, but not the obligation, to sell the underlying asset at the strike price at maturity. A put on the firm's assets with strike $F$ and maturity $T$ therefore pays $(F - A_T)^{+}$. By Equation~\eqref{eq:debt-payoff}, risky debt pays the promised amount $F$ minus the payoff of this put. In turn, Equations~\eqref{eq:q-assets} and~\eqref{eq:debt-payoff} and the Black--Scholes put formula of Lecture 6 (Black and Scholes, 1973) imply
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;D_t = F e^{-r^{f}\tau} - \mathrm{Put}_t\;}
+  \tag{Debt}\label{eq:debt}
+\end{equation}
+}
+
+where
+\begin{equation}\label{eq:put}
+  \mathrm{Put}_t = F e^{-r^{f}\tau}\,\Phi(-d_2) - A_t\,\Phi(-d_1),
+  \quad
+  d_1 = \frac{\ln(A_t/F) + \big(r^{f} + \tfrac{1}{2}(\sigma^{A})^{2}\big)\tau}{\sigma^{A}\sqrt{\tau}},
+  \quad
+  d_2 = d_1 - \sigma^{A}\sqrt{\tau}.
+\end{equation}
+Equation~\eqref{eq:debt} is the debt pricing formula of Merton (1974). Together with Equation~\eqref{eq:put}, it expresses the value of debt as a function of the asset value and the asset volatility, $D_t = D(A_t, \sigma^{A})$, holding $F$, $\tau$, and $r^{f}$ fixed. Differentiating gives
+\begin{subequations}\label{eq:debt-partials}
+\begin{align}
+  \frac{\partial D_t}{\partial A_t} &= \Phi(-d_1) > 0, \label{eq:dD-dA}\\
+  \frac{\partial D_t}{\partial \sigma^{A}} &= -A_t\,\phi(d_1)\sqrt{\tau} < 0, \label{eq:dD-dsigma}
+\end{align}
+\end{subequations}
+where $\phi$ is the standard normal density. Debt holders are therefore long the firm's assets (i.e., Equation~\eqref{eq:dD-dA}) and short volatility (i.e., Equation~\eqref{eq:dD-dsigma}). Intuitively, debt holders are long the assets because a higher asset value makes default less likely and raises what they recover in default. Their short position in volatility is similarly intuitive. In particular, higher volatility makes both very high and very low asset values more likely. Debt holders gain nothing from the high values, because Equation~\eqref{eq:debt-payoff} caps their payoff at $F$, but they bear the full loss from the low ones. On net, higher volatility lowers the value of debt.
+
+\subsection{The Credit Spread Puzzle}
+
+The \textbf{credit spread} is the yield on debt in excess of the risk-free rate. Defining the yield by $D_t = F e^{-y_t\tau}$, the model implies the spread
+\begin{equation}\label{eq:spread}
+  y_t - r^{f} = -\frac{1}{\tau}\ln\frac{D_t}{F e^{-r^{f}\tau}}.
+\end{equation}
+The \textbf{credit spread puzzle} is that Equation~\eqref{eq:spread} falls well short of observed spreads once the model is calibrated to historical default rates. Recall from Lecture 6 that, under the physical probabilities, only the drift of the assets changes, to $\mu^{\mathbb{P}}$. The physical probability of default is therefore
+\begin{equation}\label{eq:pd}
+  \Pr\nolimits_t(A_T < F) = \Phi\!\left(-\frac{\ln(A_t/F) + \big(\mu^{\mathbb{P}} - \tfrac{1}{2}(\sigma^{A})^{2}\big)\tau}{\sigma^{A}\sqrt{\tau}}\right).
+\end{equation}
+For each credit rating, we choose $A_t/F$ and $\sigma^{A}$ so that the model matches the rating's leverage ratio $L$ and default probability $p$:
+\begin{equation}\label{eq:calib}
+  \frac{D_t}{A_t} = L, \qquad \Pr\nolimits_t(A_T < F) = p,
+\end{equation}
+where $D_t$ is given by Equations~\eqref{eq:debt} and~\eqref{eq:put}, and $\Pr_t(A_T < F)$ by Equation~\eqref{eq:pd}. We take $L$, $p$, $r^{f} = 8$ percent, and an asset risk premium $\mu^{\mathbb{P}} - r^{f}$ of $5$ percent from Huang and Huang (2012), who set the premium to match the equity premium. Equation~\eqref{eq:spread} then gives the model spread, which Table~\ref{tab:hh} compares with observed spreads.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+ & \multicolumn{2}{c}{Ten-year bonds} & \multicolumn{2}{c}{Four-year bonds} \\
+Rating & Model & Observed & Model & Observed \\
+\hline
+Aaa & 8.3 & 63 & 0.5 & 55 \\
+Aa & 11.7 & 91 & 2.6 & 65 \\
+A & 19.4 & 123 & 4.1 & 96 \\
+Baa & 48.3 & 194 & 14.1 & 158 \\
+\hline
+\end{tabular}
+\caption{Model and observed credit spreads in basis points. Observed spreads are from Huang and Huang (2012).}
+\label{tab:hh}
+\end{table}
+
+The model explains only $13$ to $25$ percent of ten-year spreads and at most $9$ percent of four-year spreads. Huang and Huang (2012) reach the same conclusion with richer structural models. The shortfall is worst at short maturities: as $\tau \to 0$ with $A_t > F$, Equation~\eqref{eq:spread} converges to zero, because a firm whose assets follow a diffusion cannot default in an instant.
+
+Several resolutions of the puzzle have been proposed. Chen, Collin-Dufresne, and Goldstein (2009) and Chen (2010) argue that defaults concentrate in bad times, when marginal utility is high, which raises the price of default risk. Feldh\"{u}tter and Schaefer (2018) argue that historical default rates are estimated imprecisely. Duffie and Lando (2001) show that imperfect information about the firm's assets keeps short-maturity spreads positive.
+
+\section{Equity Markets}
+
+\subsection{Pricing Equity}
+
+In the firm's capital structure, equity is junior to debt, so equity holders receive payment only after the debt holders are paid in full. Equations~\eqref{eq:residual} and~\eqref{eq:debt-payoff} therefore give the payoff to equity at $T$:
+\begin{equation}\label{eq:equity-payoff}
+  E_T = A_T - D_T = (A_T - F)^{+}.
+\end{equation}
+Equity is therefore a call option on the firm's assets with strike $F$ and maturity $T$. In turn, Equations~\eqref{eq:q-assets} and~\eqref{eq:equity-payoff} and the Black--Scholes call formula (Black and Scholes, 1973) imply
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;E_t = A_t\,\Phi(d_1) - F e^{-r^{f}\tau}\,\Phi(d_2)\;}
+  \tag{Equity}\label{eq:equity}
+\end{equation}
+}
+
+where $d_1$ and $d_2$ are as in Equation~\eqref{eq:put}.
+
+\subsection{The Leverage Effect and Asymmetric Volatility}
+
+An important insight from the aforementioned framework is that equity is a levered position on the firm's assets. As a consequence, equity responds to shocks to the firm's assets in an amplified manner. More precisely, the sensitivity of the return on equity to the return on the firm's assets exceeds one, which is known as the \textbf{leverage effect}. Moreover, the leverage effect strengthens as the value of the firm's assets falls, which generates \textbf{asymmetric volatility}, whereby equity volatility rises as the value of the firm's assets falls.
+
+To formalize the leverage effect and asymmetric volatility, note that the sensitivity of the return on equity to the return on the firm's assets equals the elasticity of equity with respect to the firm's assets:
+\begin{equation}\label{eq:elasticity-def}
+  \mathrm{LM}_t = \frac{\partial E_t/E_t}{\partial A_t/A_t} = \frac{\partial E_t}{\partial A_t}\,\frac{A_t}{E_t},
+\end{equation}
+Following Engle and Siriwardane (2018), we call this elasticity the \textbf{leverage multiplier}, hence the notation $\mathrm{LM}_t$. The leverage effect refers to the leverage multiplier exceeding one, namely that the return on equity responds more than one-for-one to the return on the firm's assets:
+\begin{equation}\label{eq:lev-effect}
+  \mathrm{LM}_t > 1.
+\end{equation}
+Moreover, asymmetric volatility refers to equity volatility rising as the value of the firm's assets falls, namely
+\begin{equation}\label{eq:asym-vol}
+  \frac{\partial \sigma^{E}_t}{\partial A_t} < 0,
+\end{equation}
+where $\sigma^{E}_t$ is the volatility of the return on equity, given by
+\begin{equation}\label{eq:equity-vol}
+  \sigma^{E}_t = \mathrm{LM}_t\,\sigma^{A}.
+\end{equation}
+
+\subsubsection{Leverage Effect}
+
+To see why the leverage effect holds (i.e., Equation~\eqref{eq:lev-effect}), note that the derivative $\partial E_t/\partial A_t$ is the \textbf{delta} of the call option that equity represents, which we denote by $\Delta_t$. Differentiating Equation~\eqref{eq:equity} gives
+\begin{equation}\label{eq:delta}
+  \Delta_t = \frac{\partial E_t}{\partial A_t} = \Phi(d_1).
+\end{equation}
+Equations~\eqref{eq:elasticity-def} and~\eqref{eq:delta} then imply
+\begin{equation}\label{eq:elasticity}
+  \mathrm{LM}_t = \frac{\Delta_t\,A_t}{E_t}.
+\end{equation}
+Notably, equity can be constructed as a levered portfolio: a long position of $\Delta_t$ units of the firm's assets, financed in part by a short position in risk-free bonds worth $B_t = F e^{-r^{f}\tau}\Phi(d_2) > 0$. Equations~\eqref{eq:equity} and~\eqref{eq:delta} give
+\begin{equation}\label{eq:replicate}
+  E_t = \underbrace{\Delta_t A_t}_{\text{Long assets}} - \underbrace{B_t}_{\text{Short risk-free bonds}}.
+\end{equation}
+Equations~\eqref{eq:elasticity} and~\eqref{eq:replicate} imply
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:leverage-ratio}
+  \boxed{\;\mathrm{LM}_t = \frac{\Delta_t A_t}{\Delta_t A_t - B_t} > 1\;}
+\end{equation}
+}
+
+Because borrowing finances part of the position (i.e., $B_t > 0$), the equity holders' own capital in the position (i.e., $\Delta_t A_t - B_t$) is smaller than the position itself (i.e., $\Delta_t A_t$). In turn, the sensitivity of equity returns to asset returns (i.e., $\mathrm{LM}_t$ in Equation~\eqref{eq:leverage-ratio}) exceeds one, so any percentage change in the value of the assets becomes a larger percentage change in the equity holders' capital.
+
+\subsubsection{Asymmetric Volatility}
+
+To see why asymmetric volatility arises (i.e., Equation~\eqref{eq:asym-vol}), recall from Equation~\eqref{eq:equity-vol} that equity volatility is the leverage multiplier multiplied by asset volatility:
+\begin{equation*}
+  \sigma^{E}_t = \mathrm{LM}_t\,\sigma^{A}.
+  \tag{\ref{eq:equity-vol}}
+\end{equation*}
+Intuitively, equity is a levered position on the firm's assets (see Equation~\eqref{eq:replicate}), and thus equity risk is an amplified version of asset risk (i.e., Equation~\eqref{eq:leverage-ratio}). Equation~\eqref{eq:equity-vol} implies that asymmetric volatility is equivalent to the leverage multiplier decreasing in asset value:
+\begin{equation}\label{eq:lm-decreasing}
+  \frac{\partial \sigma^{E}_t}{\partial A_t} < 0
+  \quad\Longleftrightarrow\quad
+  \frac{\partial \mathrm{LM}_t}{\partial A_t} < 0.
+\end{equation}
+Crucially, the leverage multiplier does decrease in asset value. In particular, as the firm's assets lose value, the loss falls first on equity, so the firm becomes more heavily financed by debt (i.e., $\partial(E_t/A_t)/\partial A_t = B_t/A_t^{2} > 0$ by Equations~\eqref{eq:delta} and~\eqref{eq:replicate}). Equity is then a thinner share of the firm, so a given percentage change in asset value becomes an even larger percentage change in equity value, and the leverage multiplier rises.
+
+Asymmetric volatility is a well-established empirical phenomenon. In fact, the seminal volatility models of Engle (1982) and Bollerslev (1986) have been extended to capture asymmetric volatility (e.g., Nelson, 1991, and Glosten, Jagannathan, and Runkle, 1993). These extensions are reduced form, letting equity volatility respond more to negative returns than to positive returns without modeling the underlying economic channel. Engle and Siriwardane (2018) instead model the economic channel discussed in this section within a fully specified econometric model that captures both the leverage effect and asymmetric volatility.
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Black, F., and M.\ Scholes (1973). The pricing of options and corporate liabilities. \textit{Journal of Political Economy} 81.
+  \item Bollerslev, T.\ (1986). Generalized autoregressive conditional heteroskedasticity. \textit{Journal of Econometrics} 31.
+  \item Chen, H.\ (2010). Macroeconomic conditions and the puzzles of credit spreads and capital structure. \textit{Journal of Finance} 65.
+  \item Chen, L., P.\ Collin-Dufresne, and R.\ S.\ Goldstein (2009). On the relation between the credit spread puzzle and the equity premium puzzle. \textit{Review of Financial Studies} 22.
+  \item Duffie, D., and D.\ Lando (2001). Term structures of credit spreads with incomplete accounting information. \textit{Econometrica} 69.
+  \item Engle, R.\ F.\ (1982). Autoregressive conditional heteroscedasticity with estimates of the variance of United Kingdom inflation. \textit{Econometrica} 50.
+  \item Engle, R.\ F., and E.\ N.\ Siriwardane (2018). Structural GARCH: The volatility-leverage connection. \textit{Review of Financial Studies} 31.
+  \item Feldh\"{u}tter, P., and S.\ M.\ Schaefer (2018). The myth of the credit spread puzzle. \textit{Review of Financial Studies} 31.
+  \item Glosten, L.\ R., R.\ Jagannathan, and D.\ E.\ Runkle (1993). On the relation between the expected value and the volatility of the nominal excess return on stocks. \textit{Journal of Finance} 48.
+  \item Huang, J.-Z., and M.\ Huang (2012). How much of the corporate-treasury yield spread is due to credit risk? \textit{Review of Asset Pricing Studies} 2.
+  \item Merton, R.\ C.\ (1974). On the pricing of corporate debt: The risk structure of interest rates. \textit{Journal of Finance} 29.
+  \item Nelson, D.\ B.\ (1991). Conditional heteroskedasticity in asset returns: A new approach. \textit{Econometrica} 59.
+\end{description}
+}
+
+\end{document}

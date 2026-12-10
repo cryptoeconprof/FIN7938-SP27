@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 1: Asset Pricing Overview}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+The most important result in asset pricing is the \textit{Fundamental Theorem of Asset Pricing} (FTAP). Most results in the asset pricing literature arise as special cases of the framework assumed by this theorem, implying that the FTAP's implications hold in most asset pricing papers. The FTAP's
+conclusion is:
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;P_t = \mathbb{E}\bigg[\,\underbrace{\Lambda_{t,t+1}}_{\text{SDF}}\,\big(\underbrace{P_{t+1} + \mathrm{CF}_{t+1}}_{\text{Pay-off at }t+1}\big)\,\bigg|\,\mathcal{F}_t\,\bigg]\;}
+  \tag{FTAP}\label{eq:ftap}
+\end{equation}
+}
+
+where:
+\begin{itemize}[leftmargin=1.6em]
+  \item $P_t$: the price of the asset at time $t$.
+  \item $\mathrm{CF}_{t+1}$: the cash flow paid by the asset at $t+1$.
+  \item $\Lambda_{t,t+1}$: the \textbf{Stochastic Discount Factor (SDF)} from period $t$ to $t+1$.
+  \item $\mathcal{F}_t$: the information set at time $t$.
+\end{itemize}
+
+Economically, Equation~\eqref{eq:ftap} says that the SDF $\Lambda_{t,t+1}$ provides a state-contingent valuation of payoffs. Buying the asset at $t$ gives the right to sell it at $t+1$ for $P_{t+1}$ and to collect the cash flow $\mathrm{CF}_{t+1}$, a total payoff of $P_{t+1} + \mathrm{CF}_{t+1}$ at $t+1$. The FTAP values this payoff state by state according to the realization of $\Lambda_{t,t+1}$. This idea of state-contingent valuation originates with Arrow (1964), who introduced claims that each pay in a single state of the world.
+
+The SDF is the single most important object in asset pricing. Most of asset pricing, theoretical and empirical, is about understanding the SDF. The importance of the SDF stems from the fact that it pins down the pricing of economic risks and thereby risk premia of all assets.
+
+\section{Returns}
+
+Prices are generally non-stationary and non-stationarity frequently invalidates traditional statistical estimators. For that reason, most of empirical finance studies \textit{returns}, which refer to the pay-off from one unit of investment. Formally, the return from period $t$ to period $t+1$ is defined as follows:
+\begin{equation}\label{eq:return}
+  R_{t,t+1} = \frac{P_{t+1} + \mathrm{CF}_{t+1}}{P_t}.
+\end{equation}
+
+Dividing the FTAP by $P_t$ and applying Equation~\eqref{eq:return} then yields:
+
+\begin{equation}
+  1 = \mathbb{E}\big[\,\Lambda_{t,t+1}\,R_{t,t+1}\,\big|\,\mathcal{F}_t\,\big].
+  \tag{FTAP-R}\label{eq:ftap-r}
+\end{equation}
+
+Equation~\eqref{eq:ftap-r} is the key equation for empirical asset pricing. In particular, much of empirical asset pricing tests a given risk model by testing whether there exists an excess return above the risk model's implied expected return. Crucially, each of these risk models stems from a specific assumption of the SDF. That is, a test of a risk model is an attempt to understand the SDF and the test for it stems directly from the FTAP.
+
+\section{Risk-Free Bond Pricing}
+
+For a risk-free asset, the return $R^{f}_{t,t+1}$ is known at time $t$. In turn, applying this fact to Equation~\eqref{eq:ftap-r} yields:
+\begin{equation}\label{eq:rf}
+  R^{f}_{t,t+1} = \frac{1}{\mathbb{E}\big[\,\Lambda_{t,t+1}\,\big|\,\mathcal{F}_t\,\big]}.
+\end{equation}
+The key economic implication is that the SDF fully determines the risk-free rate. Consequently, the changes that we observe in the risk-free rate necessarily reflect time-variation in the conditional mean of the one-period SDF, $\mathbb{E}[\Lambda_{t,t+1}\mid\mathcal{F}_t]$.
+
+\section{Risk Pricing Models}
+
+Let $R^{i}_{t,t+1}$ denote the return on asset $i$. Combining Equation~\eqref{eq:ftap-r} with Equation~\eqref{eq:rf} then yields:
+\begin{equation}\label{eq:riskpremium}
+  \underbrace{\mathbb{E}\big[\,R^{i}_{t,t+1}\,\big|\,\mathcal{F}_t\,\big] - R^{f}_{t,t+1}}_{\text{Excess Return}}
+  = \underbrace{-\,R^{f}_{t,t+1}\,\mathrm{Cov}\!\left(\Lambda_{t,t+1},\, R^{i}_{t,t+1} \,\middle|\, \mathcal{F}_t\right)}_{\text{Risk Premium}}.
+\end{equation}
+Equation~\eqref{eq:riskpremium} says that an asset's expected return differs from the risk-free rate only due to a \textit{risk premium}, which depends on the covariation of the asset's return with the SDF. In practice, most assets covary negatively with the SDF, implying that most assets carry a positive risk premium.
+
+Much of the empirical asset pricing literature imposes specific structure on the SDF, assuming it is affine in a vector of $K$ risk factors $f_{t+1}\in\mathbb{R}^K$:
+\begin{equation}\label{eq:linear-sdf}
+  \Lambda_{t,t+1} = a_t - b_t^{\top} f_{t+1},
+\end{equation}
+where $a_t$ and $b_t\in\mathbb{R}^K$ are known at time $t$. In this case, Equation~\eqref{eq:riskpremium} reduces to the familiar linear risk pricing model:
+\begin{equation}\label{eq:linear-rpm}
+  \mathbb{E}\big[\,R^{i}_{t,t+1}\,\big|\,\mathcal{F}_t\,\big] - R^{f}_{t,t+1} = \beta_{i,t}^{\top}\,\lambda_t,
+\end{equation}
+where $\beta_{i,t}\in\mathbb{R}^K$ is the \textit{quantity of risk} and $\lambda_t\in\mathbb{R}^K$ is the \textit{price of risk}. The quantity of risk is
+\begin{equation}\label{eq:beta}
+  \beta_{i,t} = \mathrm{Var}\!\left(f_{t+1}\mid\mathcal{F}_t\right)^{-1}\mathrm{Cov}\!\left(f_{t+1},\, R^{i}_{t,t+1}\mid\mathcal{F}_t\right),
+\end{equation}
+which is the coefficient vector from a linear projection of $R^{i}_{t,t+1}$ onto the factors $f_{t+1}$. $\beta_{i,t}$ thus represents the loadings of the asset's return on the factors driving the SDF. The price of risk $\lambda_t$, by contrast, does not depend on the asset at all: it prices the SDF risk factors, which are economy-wide rather than asset-specific. The economic content of Equation~\eqref{eq:linear-rpm} is thus that an asset's risk premium is a composite of the economy-wide prices of risk, $\lambda_t$, and the asset's own loadings on those risks, $\beta_{i,t}$.
+
+
+\section{Consumption-Based Asset Pricing}
+
+The FTAP guarantees that an SDF exists, but it does not say how the SDF relates to the underlying economy. \textit{Consumption-based asset pricing} supplies exactly this structure: its core insight is that the SDF corresponds to the rate at which investors value future consumption relative to consumption today. More concretely, when investors have standard preferences,\footnote{The meaning of standard here is that the preference structure admits a state and time separable representation with a period utility function which is strictly increasing and strictly concave. We also abstract from any boundary conditions on consumption for this lecture.} the SDF is given explicitly as follows:
+\begin{equation} \label{eqn:consumption-sdf}
+  \Lambda_{t,t+1} = \frac{\delta u^{\prime}(c_{t+1})}{u^{\prime}(c_t)}
+\end{equation}
+where $u:\mathbb{R}\to\mathbb{R}$ is the investor's period utility function, $\delta\in(0,1)$ is the discount factor applied to future utility, and $c_t$ ($c_{t+1}$) denotes consumption in period $t$ ($t+1$). Note that the time-$t$ marginal value of time $t+1$ consumption is $\delta\,u^\prime(c_{t+1})$ whereas the marginal value of time $t$ consumption is $u^\prime(c_t)$. Equation~\eqref{eqn:consumption-sdf} states that the SDF is the ratio of these two marginal values: the investor's \textit{intertemporal marginal rate of substitution}.
+
+Crucially, Equation~\eqref{eqn:consumption-sdf} is not an assumption but an implication of standard preferences together with optimal behavior. To see this, consider an investor who lives for two periods and chooses consumption and a portfolio of $N$ assets to maximize utility:
+\begin{equation}\label{eq:cb-problem}
+\begin{aligned}
+  \max_{c_t,\,\{a^i_t\}_{i=1}^{N},\,c_{t+1}} \quad & u(c_t) + \delta\,\mathbb{E}\big[\,u(c_{t+1})\,\big|\,\mathcal{F}_t\,\big] \\
+  \text{s.t.} \quad & c_t + \sum_{i=1}^N a^i_t
+  \leq y_t, \quad(\text{period } t)\\
+  & c_{t+1} \leq \sum_{i=1}^N a^i_t\,R^i_{t,t+1} + y_{t+1}. \quad(\text{period } t{+}1)
+\end{aligned}
+\end{equation}
+where $a^i_t$ is the amount invested in asset $i$, and $y_t$ is the investor's income in period $t$. Because $u$ is strictly increasing, both budget constraints hold with equality. Then, rewriting $c_t$ and $c_{t+1}$ as functions of $\{a^i_t\}_{i=1}^N$, the resulting optimization problem must satisfy the first-order condition with respect to each $a^i_t$, known as the investor's \textbf{Euler equation}:
+\begin{equation}\label{eq:euler-cb}
+  1 = \mathbb{E}\!\left[\,\delta\,\frac{u'(c_{t+1})}{u'(c_t)}\,R^i_{t,t+1}\,\middle|\,\mathcal{F}_t\,\right].
+\end{equation}
+Comparing Equation~\eqref{eq:euler-cb} with Equation~\eqref{eq:ftap-r} then identifies the SDF as $\delta\,u'(c_{t+1})/u'(c_t)$, which recovers Equation~\eqref{eqn:consumption-sdf}.
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Arrow, K.\ J.\ (1964). The role of securities in the optimal allocation of risk-bearing. \textit{Review of Economic Studies} 31.
+\end{description}
+}
+
+\end{document}

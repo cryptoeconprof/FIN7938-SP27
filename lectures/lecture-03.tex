@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 3: Consumption-Based Asset Pricing}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Lecture 2 established conditions under which an SDF exists but did not relate the SDF to investors' preferences. \textbf{Consumption-based models} provide this link. They assume that investors choose how much to consume and which assets to hold so as to maximize their utility. These choices determine investors' demand for assets, and asset prices adjust until this demand is consistent with the supply of assets. Under the standard assumptions of these models, the SDF takes the following form:
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;\Lambda_{t,t+1} = \frac{\mathbb{E}\big[\partial U/\partial c_{t+1}\,\big|\,\mathcal{F}_{t+1}\big]}{\mathbb{E}\big[\partial U/\partial c_t\,\big|\,\mathcal{F}_t\big]}\;}
+  \tag{IMRS}\label{eq:imrs}
+\end{equation}
+}
+
+where $U(c_t, c_{t+1}, \dots, c_T)$ is the investor's utility from consuming $c_\tau$ at each date $\tau \in \{t, \dots, T\}$ while $\mathcal{F}_\tau$ denotes the information of the investor at time $\tau$. The numerator, $\mathbb{E}\big[\partial U/\partial c_{t+1}\,\big|\,\mathcal{F}_{t+1}\big]$, measures how much the investor values one additional unit of consumption at $t+1$, whereas the denominator, $\mathbb{E}\big[\partial U/\partial c_t\,\big|\,\mathcal{F}_t\big]$, measures how much the investor values one additional unit of consumption at $t$. Their ratio is the \textbf{intertemporal marginal rate of substitution (IMRS)}: the amount of consumption today that the investor is willing to give up in exchange for one additional unit of consumption tomorrow.
+
+This lecture derives Equation~\eqref{eq:imrs} in a two-period setting and then specializes it in steps, each adding structure to $U$: general preferences (Section~1), time- and state-separable preferences (Section~2), and standard preferences with a fixed period utility function (Section~3).
+
+\section*{Economic Setting}
+
+We reuse the two-period setting of Lecture 2, labeling the periods $t$ and $t+1$, so that $T = t+1$. At $t$ the economy is in a single, known state. At $t+1$ exactly one of $S$ states $s \in \mathcal{S} = \{1,\dots,S\}$ is realized, and state $s$ occurs with probability $\pi_s > 0$. Because the state at $t$ is known, expectations given $\mathcal{F}_t$ are taken with respect to the probabilities $\pi_s$. That is, $\mathbb{E}[x \mid \mathcal{F}_t] = \sum_{s\in\mathcal{S}} \pi_s\,x(s)$ for any quantity $x$ realized at $t+1$, and we write this simply as $\mathbb{E}[x]$. Because the state is revealed at $t+1$, $\mathbb{E}[x \mid \mathcal{F}_{t+1}] = x(s)$. Hence the expectation in the numerator of Equation~\eqref{eq:imrs} drops out in this setting.
+
+There are $N$ assets. Asset $n \in \{1,\dots,N\}$ trades at price $P_n$ at $t$ and pays the cash flow $\mathrm{CF}_n(s)$ in state $s$ at $t+1$. In this setting, the FTAP of Lecture 2 reads
+\begin{equation}\label{eq:ftap}
+  P_n = \mathbb{E}\big[\Lambda_{t,t+1}\,\mathrm{CF}_n\big] = \sum_{s\in\mathcal{S}} \pi_s\,\Lambda_{t,t+1}(s)\,\mathrm{CF}_n(s).
+\end{equation}
+
+Lecture 2 required only that prices satisfy LOP or NA. Consumption-based models add assumptions about the investors who trade the assets. Each investor maximizes expected utility subject to a budget constraint at each date:
+\begin{equation}\label{eq:problem}
+\begin{aligned}
+  \max_{c_t,\ \{c_{t+1}(s)\}_{s\in\mathcal{S}},\ \{\theta_n\}_{n=1}^{N}} \quad & \sum_{s\in\mathcal{S}} \pi_s\,U\big(c_t, c_{t+1}(s)\big) \\
+  \text{s.t.} \quad & c_t + \sum_{n=1}^{N} \theta_n P_n \leq y_t, \qquad (\text{period } t)\\
+  & c_{t+1}(s) \leq y_{t+1}(s) + \sum_{n=1}^{N} \theta_n\,\mathrm{CF}_n(s) \quad \text{for every } s\in\mathcal{S}. \qquad (\text{period } t{+}1)
+\end{aligned}
+\end{equation}
+Here $\theta_n$ is the number of units of asset $n$ the investor buys at $t$, and $y_t$ and $y_{t+1}(s)$ are the investor's income at $t$ and in state $s$ at $t+1$. The constraint at $t$ states that consumption plus spending on assets cannot exceed income. The constraint at $t+1$ states that consumption in each state cannot exceed income plus the cash flows from the portfolio. We assume:
+\begin{itemize}[leftmargin=1.6em]
+  \item $U$ is differentiable with strictly positive \textit{marginal utilities} $\partial U/\partial c_t$ and $\partial U/\partial c_{t+1}$, the extra utility from one more unit of consumption at $t$ and at $t+1$, respectively. In particular, $U$ is \textit{locally non-satiated}: a small increase in consumption at either date always raises utility.
+  \item Each investor is \textit{unconstrained}: beyond the budget constraints in Problem~\eqref{eq:problem}, there are no restrictions on the holdings $\theta_n$. The investor may therefore freely borrow and sell assets they do not own (\textit{short selling}).
+\end{itemize}
+\section{General Preferences}
+
+\textbf{The budget constraints bind.} Suppose that at a solution of Problem~\eqref{eq:problem} the constraint at $t$ held with strict inequality. Then a small increase in $c_t$, holding the portfolio fixed, would still satisfy it and would leave the constraints at $t+1$ unaffected. Because $\partial U/\partial c_t > 0$, this increase would raise $U$ in every state and therefore raise expected utility, contradicting optimality. The same argument applies to the constraint at $t+1$ in each state $s$, using $\partial U/\partial c_{t+1} > 0$ and $\pi_s > 0$. Hence local non-satiation implies that both constraints hold with equality:
+\begin{align}
+  c_t &= y_t - \sum_{n=1}^{N} \theta_n P_n, \label{eq:budget-t}\\
+  c_{t+1}(s) &= y_{t+1}(s) + \sum_{n=1}^{N} \theta_n\,\mathrm{CF}_n(s) \quad \text{for every } s\in\mathcal{S}. \label{eq:budget-t1}
+\end{align}
+
+\textbf{The reduced problem.} Equations~\eqref{eq:budget-t} and~\eqref{eq:budget-t1} express consumption at both dates in terms of the holdings. Substituting them into the objective of Problem~\eqref{eq:problem} reduces it to a choice of holdings alone:
+\begin{equation}\label{eq:reduced}
+  \max_{\{\theta_n\}_{n=1}^{N}} \quad \sum_{s\in\mathcal{S}} \pi_s\,U\!\left(y_t - \sum_{m=1}^{N} \theta_m P_m,\ \ y_{t+1}(s) + \sum_{m=1}^{N} \theta_m\,\mathrm{CF}_m(s)\right).
+\end{equation}
+
+\textbf{Relating the SDF to the IMRS.} Problem~\eqref{eq:reduced} has one first-order condition (FOC) for each asset $n$, obtained by differentiating with respect to that asset's holding $\theta_n$. Each FOC is necessary for any solution. Explicitly, the FOC for asset $n$ is given as follows:
+\begin{equation}\label{eq:foc-raw}
+  0 = \sum_{s\in\mathcal{S}} \pi_s \left[-P_n\,\frac{\partial U}{\partial c_t} + \frac{\partial U}{\partial c_{t+1}}\,\mathrm{CF}_n(s)\right] = -P_n\,\mathbb{E}\!\left[\frac{\partial U}{\partial c_t}\right] + \mathbb{E}\!\left[\frac{\partial U}{\partial c_{t+1}}\,\mathrm{CF}_n\right].
+\end{equation}
+Rearranging Equation~\eqref{eq:foc-raw} then gives
+\begin{equation}\label{eq:foc}
+  P_n\,\mathbb{E}\!\left[\frac{\partial U}{\partial c_t}\right] = \mathbb{E}\!\left[\frac{\partial U}{\partial c_{t+1}}\,\mathrm{CF}_n\right].
+\end{equation}
+The left side is the utility cost of buying one more unit of asset $n$. The right side is its expected utility benefit. At any solution the two are equal.
+
+Marginal utilities are strictly positive by assumption, so $\mathbb{E}[\partial U/\partial c_t] > 0$. This expectation is a number known at $t$. Dividing Equation~\eqref{eq:foc} by it yields
+\begin{equation}\label{eq:price-imrs}
+  P_n = \mathbb{E}\!\left[\frac{\partial U/\partial c_{t+1}}{\mathbb{E}\big[\partial U/\partial c_t\big]}\,\mathrm{CF}_n\right] \quad \text{for every } n \in \{1,\dots,N\}.
+\end{equation}
+For each asset $n$, Equation~\eqref{eq:price-imrs} has the form of Equation~\eqref{eq:ftap} for that same asset. The pricing equation for asset $n$ thus comes from the investor's FOC for holding asset $n$. Hence, whenever an investor's problem has a solution, that investor's IMRS,
+\begin{equation}\label{eq:imrs-general}
+  \Lambda_{t,t+1} = \frac{\partial U/\partial c_{t+1}}{\mathbb{E}\big[\partial U/\partial c_t\big]},
+\end{equation}
+is an SDF. Equation~\eqref{eq:imrs-general} is Equation~\eqref{eq:imrs} in the two-period setting.
+
+The assumptions of consumption-based asset pricing thus imply that an asset's price is the investor's valuation of its cash flows, state by state. A unit of cash flow in a given state is valued highly when marginal utility at $t+1$ in that state is high, and valued less when marginal utility at $t$ is high.
+
+\textbf{Example: internal habit formation.} Suppose the investor grows accustomed to their own past consumption. Tomorrow's utility then depends on consumption tomorrow relative to a \textit{habit} level set by consumption today, as in Sundaresan (1989) and Constantinides (1990):
+\begin{equation}\label{eq:internal-habit}
+  U(c_t, c_{t+1}) = u(c_t) + \delta\,u(c_{t+1} - h\,c_t),
+\end{equation}
+where $u$ is a \textit{period utility function}, $\delta \in (0,1)$ discounts future utility, and $h \in (0,1)$ measures the strength of the habit. Differentiating Equation~\eqref{eq:internal-habit} gives
+\begin{align}
+  \frac{\partial U}{\partial c_{t+1}} &= \delta\,u'(c_{t+1} - h\,c_t), \label{eq:ih-mu1}\\
+  \frac{\partial U}{\partial c_t} &= u'(c_t) - \delta h\,u'(c_{t+1} - h\,c_t). \label{eq:ih-mu0}
+\end{align}
+The second term in Equation~\eqref{eq:ih-mu0} captures that consuming more today raises tomorrow's habit and so lowers tomorrow's utility. This term depends on $c_{t+1}$, so $\partial U/\partial c_t$ differs across states. Substituting Equations~\eqref{eq:ih-mu1} and~\eqref{eq:ih-mu0} into Equation~\eqref{eq:imrs-general} gives
+\begin{equation}\label{eq:ih-sdf}
+  \Lambda_{t,t+1} = \frac{\delta\,u'(c_{t+1} - h\,c_t)}{\mathbb{E}\big[u'(c_t) - \delta h\,u'(c_{t+1} - h\,c_t)\big]}.
+\end{equation}
+
+\section{Time- and State-Separable Preferences}
+
+Most of the consumption-based asset pricing literature imposes \textit{time separability}, under which utility is the sum of period utilities:
+\begin{equation}\label{eq:separable-T}
+  U(c_t, \dots, c_T) = \sum_{\tau=t}^{T} u_\tau(c_\tau),
+\end{equation}
+where the period utility function $u_\tau$ may differ across dates $\tau$ and may depend on the state realized at $\tau$. In our setting $T = t+1$, so Equation~\eqref{eq:separable-T} splits into two terms:
+\begin{equation}\label{eq:separable}
+  U(c_t, c_{t+1}) = u_t(c_t) + u_{t+1}(c_{t+1}).
+\end{equation}
+Time separability is a restriction on the general preferences of Section~1, so the result of Section~1 still applies. Differentiating Equation~\eqref{eq:separable} gives
+\begin{equation}\label{eq:sep-mu}
+  \frac{\partial U}{\partial c_t} = u_t'(c_t), \qquad \frac{\partial U}{\partial c_{t+1}} = u_{t+1}'(c_{t+1}).
+\end{equation}
+By Equation~\eqref{eq:sep-mu}, $\partial U/\partial c_t$ depends only on $c_t$, which is the same in every state. Hence $\mathbb{E}[\partial U/\partial c_t] = u_t'(c_t)$. Substituting this and Equation~\eqref{eq:sep-mu} into Equation~\eqref{eq:imrs-general} gives
+\begin{equation}\label{eq:imrs-separable}
+  \Lambda_{t,t+1} = \frac{u_{t+1}'(c_{t+1})}{u_t'(c_t)}.
+\end{equation}
+As in Section~1, a unit of cash flow in a given state is valued highly when marginal utility at $t+1$ in that state, $u_{t+1}'(c_{t+1})$, is high, and valued less when marginal utility at $t$, $u_t'(c_t)$, is high. Under time separability, each of these marginal utilities depends only on consumption at its own date.
+
+\textbf{Example: external habit formation.} Suppose instead that the habit level $X_\tau$ at each date $\tau$ is set by the consumption of the economy as a whole, which the investor takes as given, as in Campbell and Cochrane (1999), Menzly, Santos, and Veronesi (2004), and Wachter (2006):
+\begin{equation}\label{eq:external-habit}
+  u_t(c) = u(c - X_t), \qquad u_{t+1}(c) = \delta\,u(c - X_{t+1}),
+\end{equation}
+where $X_{t+1}$ may depend on the state at $t+1$. Substituting Equation~\eqref{eq:external-habit} into Equation~\eqref{eq:imrs-separable},
+\begin{equation}\label{eq:eh-sdf}
+  \Lambda_{t,t+1} = \delta\,\frac{u'(c_{t+1} - X_{t+1})}{u'(c_t - X_t)}.
+\end{equation}
+Unlike internal habit, the investor's own consumption today does not move tomorrow's habit, so the denominator is known at $t$.
+
+\section{Standard Preferences}
+
+Most of the consumption-based asset pricing literature imposes a stronger restriction than time separability. It assumes that the period utility function is the same at every date and in every state, apart from discounting future utility. Note that these preferences are a special case of the time-separable preferences of Section~2. Formally, $u_\tau = \delta^{\tau-t}\,u$ for a single period utility function $u$ and a discount factor $\delta \in (0,1)$, so Equation~\eqref{eq:separable-T} becomes
+\begin{equation}\label{eq:standard-T}
+  U(c_t, \dots, c_T) = \sum_{\tau=t}^{T} \delta^{\tau-t}\,u(c_\tau).
+\end{equation}
+In our setting $T = t+1$, so Equation~\eqref{eq:standard-T} splits into two terms:
+\begin{equation}\label{eq:standard}
+  U(c_t, c_{t+1}) = u(c_t) + \delta\,u(c_{t+1}).
+\end{equation}
+Equation~\eqref{eq:standard} is a special case of Equation~\eqref{eq:separable} with $u_t = u$ and $u_{t+1} = \delta\,u$, so the result of Section~2 still applies. Substituting $u_t' = u'$ and $u_{t+1}' = \delta\,u'$ into Equation~\eqref{eq:imrs-separable} gives
+\begin{equation}\label{eq:imrs-standard}
+  \Lambda_{t,t+1} = \delta\,\frac{u'(c_{t+1})}{u'(c_t)},
+\end{equation}
+which is the consumption-based SDF of Lecture 1.
+
+\textbf{Example: constant relative risk aversion (CRRA).} The most common choice of period utility function is
+\begin{equation}\label{eq:crra}
+  u(c) = \frac{c^{1-\gamma} - 1}{1-\gamma}, \qquad \gamma > 0,\ \gamma \neq 1,
+\end{equation}
+with $u(c) = \ln c$ at $\gamma = 1$. Substituting $u'(c) = c^{-\gamma}$ from Equation~\eqref{eq:crra} into Equation~\eqref{eq:imrs-standard} gives
+\begin{equation}\label{eq:crra-sdf}
+  \Lambda_{t,t+1} = \delta\left(\frac{c_{t+1}}{c_t}\right)^{-\gamma}.
+\end{equation}
+Standard preferences, often with CRRA period utility, are foundational to consumption-based asset pricing. Seminal papers built on them include Rubinstein (1976), Lucas (1978), Breeden (1979), Hansen and Singleton (1982, 1983), and Mehra and Prescott (1985).
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Breeden, D.\ T.\ (1979). An intertemporal asset pricing model with stochastic consumption and investment opportunities. \textit{Journal of Financial Economics} 7.
+  \item Campbell, J.\ Y., and J.\ H.\ Cochrane (1999). By force of habit: A consumption-based explanation of aggregate stock market behavior. \textit{Journal of Political Economy} 107.
+  \item Constantinides, G.\ M.\ (1990). Habit formation: A resolution of the equity premium puzzle. \textit{Journal of Political Economy} 98.
+  \item Hansen, L.\ P., and K.\ J.\ Singleton (1982). Generalized instrumental variables estimation of nonlinear rational expectations models. \textit{Econometrica} 50.
+  \item Hansen, L.\ P., and K.\ J.\ Singleton (1983). Stochastic consumption, risk aversion, and the temporal behavior of asset returns. \textit{Journal of Political Economy} 91.
+  \item Lucas, R.\ E.\ (1978). Asset prices in an exchange economy. \textit{Econometrica} 46.
+  \item Mehra, R., and E.\ C.\ Prescott (1985). The equity premium: A puzzle. \textit{Journal of Monetary Economics} 15.
+  \item Menzly, L., T.\ Santos, and P.\ Veronesi (2004). Understanding predictability. \textit{Journal of Political Economy} 112.
+  \item Rubinstein, M.\ (1976). The valuation of uncertain income streams and the pricing of options. \textit{Bell Journal of Economics} 7.
+  \item Sundaresan, S.\ M.\ (1989). Intertemporally dependent preferences and the volatility of consumption and wealth. \textit{Review of Financial Studies} 2.
+  \item Wachter, J.\ A.\ (2006). A consumption-based model of the term structure of interest rates. \textit{Journal of Financial Economics} 79.
+\end{description}
+}
+
+\end{document}

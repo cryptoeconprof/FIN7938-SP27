@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 2: Fundamental Theorem of Asset Pricing}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+The most important result in asset pricing is the \textit{Fundamental Theorem of Asset Pricing}
+(FTAP). FTAP provides conditions under which there exists a random variable which provides the value of future pay-offs in terms of value today, where this random variable is known as the \textbf{Stochastic Discount Factor (SDF)}. Formally, the FTAP gives the following equation:
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;P_t = \mathbb{E}\bigg[\,\underbrace{\Lambda_{t,t+1}}_{\text{SDF}}\,\big(\underbrace{P_{t+1} + \mathrm{CF}_{t+1}}_{\text{Pay-off at }t+1}\big)\,\bigg|\,\mathcal{F}_t\,\bigg]\;}
+  \tag{FTAP}\label{eq:ftap}
+\end{equation}
+}
+
+where $P_t$ is the asset's price at time $t$, $\Lambda_{t,t+1}$ is the SDF from period $t$ to $t+1$, $P_{t+1}$ and $\mathrm{CF}_{t+1}$ are the asset's price and
+cash flow at $t+1$, and $\mathcal{F}_t$ is the information set at time $t$.
+
+This lecture explains the key findings of the FTAP, clarifying the conditions under which an SDF
+exists. We focus on three findings:
+\begin{itemize}[leftmargin=1.6em]
+  \item Within a \textit{complete market}, Law of One Price (LOP) implies the existence of a \underline{unique} SDF.
+  \item Within an incomplete market, LOP implies existence of an SDF but the SDF is not unique.
+  \item No Arbitrage (NA), which is stronger than LOP, implies the existence of a strictly positive SDF.
+\end{itemize}
+
+We hereafter specialize to a simple setting to ease explanation of the aforementioned three insights.
+
+\section*{Economic Setting}
+
+We work in a two-period economy, $t \in \{0,1\}$. At $t = 0$ the economy is in a single, known state. Thereafter, at $t = 1$, exactly one of $S$ states $s \in \mathcal{S} = \{1,\dots,S\}$ is realized where state $s$ occurrs with probability $\pi_s > 0$ with $\sum_{s \in \mathcal{S}} \pi_s = 1$. There are $N \in \mathbb{Z}_+$ assets. Asset $n \in \{1,\dots,N\}$ trades at price $P_n$ at $t = 0$ and pays the state-dependent cash flow $\mathrm{CF}_n(s)$ if state $s$ is realized at $t = 1$. For ease of exposition, we define a vector of the cash flow realization for each asset $n$ by $\mathrm{CF}_n = \big(\mathrm{CF}_n(1),\dots,\mathrm{CF}_n(S)\big) \in \mathbb{R}^S$. We assume the assets in the economy are \textit{non-redundant}, namely that the vectors $\mathrm{CF}_1,\dots,\mathrm{CF}_N$ are linearly independent.
+
+\section{LOP + Complete Market $\implies$ Unique SDF}
+
+The \textit{Law of One Price} (LOP) requires that every feasible payoff has a single price. In our setting, LOP is equivalent to requiring that each traded asset possesses a single price. Imposing LOP, we denote $P_n$ as the price for asset $n$ and we further define the vector of prices $P$ as follows:
+\begin{equation}\label{eq:pricevec}
+  P = \big(P_1, \dots, P_N\big)^{\top}.
+\end{equation}
+
+A \textit{complete market} is one in which every state-contingent payoff can be replicated by a portfolio of the traded assets. More formally, the payoff vectors $\mathrm{CF}_1,\dots,\mathrm{CF}_N$ must span $\mathbb{R}^S$. Given that we have imposed linear independence of these vectors, the market is complete if and only if there exist as many assets as states, namely $N = S$. We impose complete markets within this section and define $X$ as the resulting pay-off matrix:
+\begin{equation}\label{eq:cf}
+  X = \begin{pmatrix}
+    \mathrm{CF}_1(1) & \cdots & \mathrm{CF}_1(S) \\
+    \vdots          & \ddots & \vdots          \\
+    \mathrm{CF}_S(1) & \cdots & \mathrm{CF}_S(S)
+  \end{pmatrix}
+\end{equation}
+
+Within our setting, each asset's payoff is its terminal cash flow. In turn, writing $\Lambda_s$ for the realization of the SDF in state $s$, Equation~\eqref{eq:ftap} reduces to $P_n = \sum_{s\in\mathcal{S}} \pi_s\,\Lambda_s\,\mathrm{CF}_n(s)$ for each asset $n$. Stacking these relations across assets gives the matrix form
+\begin{equation}\label{eq:matrixform}
+  P = X\,\tilde{\Pi}^Q,
+\end{equation}
+where $\tilde{\Pi}^Q$ is given as follows:
+\begin{equation}\label{eq:stateprices}
+  \tilde{\Pi}^Q = \big(\Lambda_1\pi_1,\; \dots,\; \Lambda_S\pi_S\big)^{\top}.
+\end{equation}
+
+Non-redundancy of the assets is equivalent to linear independence of the rows of $X$, implying that $X$ has full rank and is therefore invertible. In turn, Equation~\eqref{eq:matrixform} directly implies a unique solution for the SDF given as follows:
+\begin{equation}\label{eq:uniquesdf}
+  \tilde{\Pi}^Q = X^{-1} P, \qquad\text{equivalently}\qquad \Lambda_s = \frac{(X^{-1}P)_s}{\pi_s}.
+\end{equation}
+Thus, when LOP holds in a complete market, the SDF exists and is unique.
+
+The economic content of this result is that market prices reveal underlying investor valuations of state-contingent pay-offs. Crucially, when the traded assets allow an investor to generate any state-contingent pay-off (i.e., complete markets), a given set of market prices is compatible with only one set of valuations for those pay-offs. That is, the SDF is unique in a complete market. As we will see in the next section, a given set of market prices in an incomplete market can be compatible with multiple sets of state-contingent valuations, implying that the SDF can be non-unique.
+
+\section{LOP $\implies$ Existence of SDF}
+
+Whether or not the market is complete, LOP is sufficient to ensure the existence of an SDF. Having established this result for complete markets, we now consider incomplete markets. In our setting, due to non-redundancy of assets, the market is incomplete if and only if $N < S$. The cash-flow matrix is therefore
+\begin{equation}\label{eq:cfincomplete}
+  X = \begin{pmatrix}
+    \mathrm{CF}_1(1) & \cdots & \mathrm{CF}_1(S) \\
+    \vdots          & \ddots & \vdots          \\
+    \mathrm{CF}_N(1) & \cdots & \mathrm{CF}_N(S)
+  \end{pmatrix},
+\end{equation}
+with strictly fewer rows than columns. Note that the pricing relation in Equation~\eqref{eq:matrixform} still applies, but Equation~\eqref{eq:uniquesdf} no longer provides a solution because the inverse of $X$ does not exist.
+
+The economic content of market incompleteness is that investors cannot form every state-contingent payoff using the traded assets. Consequently, observed market prices are compatible with multiple sets of state-contingent valuations. We formalize this intuition by constructing multiple SDFs that satisfy Equation~\eqref{eq:matrixform} for the same price vector $P$.
+
+Because the $N$ traded assets have linearly independent payoff vectors, we can add $S-N$ fictitious assets whose payoff vectors complete a basis for $\mathbb{R}^S$. Denote these additional payoff vectors by $\mathrm{CF}_{N+1},\dots,\mathrm{CF}_S$. We hold their payoffs fixed and treat their prices $P_{N+1},\dots,P_S$ as free variables, since these assets are not traded in the original market. The extended payoff matrix and price vector are
+\begin{equation}\label{eq:extendedmarket}
+  \tilde{X} = \begin{pmatrix}
+    \mathrm{CF}_1(1) & \cdots & \mathrm{CF}_1(S) \\
+    \vdots & \ddots & \vdots \\
+    \mathrm{CF}_N(1) & \cdots & \mathrm{CF}_N(S) \\
+    \mathrm{CF}_{N+1}(1) & \cdots & \mathrm{CF}_{N+1}(S) \\
+    \vdots & \ddots & \vdots \\
+    \mathrm{CF}_S(1) & \cdots & \mathrm{CF}_S(S)
+  \end{pmatrix},
+  \qquad
+  \tilde{P} = \begin{pmatrix}
+    P_1 \\ \vdots \\ P_N \\ P_{N+1} \\ \vdots \\ P_S
+  \end{pmatrix}.
+\end{equation}
+By construction, the rows of $\tilde{X}$ form a basis for $\mathbb{R}^S$, so $\tilde{X}$ is square and invertible.
+
+Requiring the SDF to price both the original assets and the fictitious assets at their assigned prices gives the extended version of Equation~\eqref{eq:matrixform}:
+\begin{equation}\label{eq:extendedpricing}
+  \tilde{P} = \tilde{X}\,\tilde{\Pi}^Q.
+\end{equation}
+Multiplying Equation~\eqref{eq:extendedpricing} by $\tilde{X}^{-1}$ and applying Equation~\eqref{eq:stateprices} gives
+\begin{equation}\label{eq:extendedsdf}
+  \tilde{\Pi}^Q = \tilde{X}^{-1}\tilde{P},
+  \qquad\text{equivalently}\qquad
+  \Lambda_s = \frac{(\tilde{X}^{-1}\tilde{P})_s}{\pi_s}.
+\end{equation}
+The first $N$ rows of Equation~\eqref{eq:extendedpricing} are exactly the original pricing relation, Equation~\eqref{eq:matrixform}. Thus, every choice of prices for the fictitious assets produces an SDF compatible with the original asset prices, thereby establishing existence of an SDF.
+
+Note that, for any given prices of the fictitious assets, Equation~\eqref{eq:extendedsdf} yields a unique SDF. However, changing the fictitious asset prices while holding $P$ fixed changes $\tilde{P}$. Since $\tilde{X}$ is fixed and invertible, Equation~\eqref{eq:extendedsdf} then implies a different SDF. As a consequence, there are infinitely many SDFs compatible with the original asset prices $P$. The economic point is that an incomplete market leaves room for different valuations of payoffs beyond those generated by the traded assets. Each choice of prices for the fictitious assets fills in those valuations differently, yielding a different SDF.
+
+\newpage
+\section{NA $\implies$ Strictly Positive SDF}
+
+No Arbitrage (NA) requires that no feasible investment offers an \textit{arbitrage opportunity}.
+An arbitrage opportunity is an investment satisfying all three conditions:
+\begin{enumerate}[label=(NA.\Roman*),leftmargin=*,align=left]
+  \item Its initial cost is non-positive.
+  \item Its subsequent payoff is non-negative with probability one.
+  \item Its initial cost is strictly negative, or its subsequent payoff is strictly positive with positive probability.
+\end{enumerate}
+
+\textbf{Equilibrium $\implies$ NA.} An arbitrage opportunity rules out equilibrium when investors
+have strictly increasing preferences. To see why, consider adding the arbitrage investment to
+an investor's existing portfolio. Condition~NA.I ensures that this requires no additional initial
+capital, so it does not violate the investor's budget constraint. Condition~NA.II ensures that
+future payoffs weakly increase in every state. Together, these conditions make the investment
+a feasible addition that leaves the investor no worse off. Condition~NA.III then ensures a strict gain: a strictly positive cash flow either immediately or in the future with positive probability. The investor therefore has a feasible, strictly preferred alternative, contradicting optimality. Hence, equilibrium requires NA. Lecture 5 develops this argument more concretely.
+
+\textbf{NA $\implies$ LOP.} NA is stronger than LOP. Suppose the same payoff has two distinct
+prices. Buying the cheaper investment and short-selling the more expensive one produces an
+immediate cash inflow and a zero subsequent payoff, since the two payoffs cancel. This
+satisfies Conditions~NA.I--NA.III and is therefore an arbitrage opportunity. Thus, a violation
+of LOP implies a violation of NA.
+
+\textbf{Strict positivity of the SDF.} While LOP guarantees the existence of an SDF, NA additionally
+guarantees the existence of a \textit{strictly positive} SDF. We explain this result in complete
+markets, where every state-contingent payoff can be replicated using the traded assets.
+That is, for each state $s$, investors can form a portfolio that pays one unit in state $s$
+and zero in every other state. Such a claim is called an \textit{Arrow security}, after Arrow (1964).
+Applying Equation~\eqref{eq:matrixform} to its replicating portfolio and using
+Equation~\eqref{eq:stateprices}, its price is
+\begin{equation}\label{eq:stateclaimprice}
+  \text{Price of the Arrow security for state }s
+  = \tilde{\Pi}^Q_s = \pi_s\Lambda_s.
+\end{equation}
+
+Every Arrow security satisfies Condition~NA.II because its payoff is either zero or one.
+It also satisfies Condition~NA.III because it pays one with probability $\pi_s>0$.
+If its price were non-positive, it would also satisfy Condition~NA.I and thus offer an
+arbitrage opportunity. Consequently, NA requires every Arrow security to have a strictly
+positive price. Using Equation~\eqref{eq:stateclaimprice} and $\pi_s>0$ gives
+{\Large
+\begin{equation}\label{eq:positivesdf}
+  \boxed{\;\Lambda_s = \frac{\tilde{\Pi}^Q_s}{\pi_s} > 0
+  \quad\text{for every }s\in\mathcal{S}.\;}
+\end{equation}
+}
+Thus, in a complete market, NA forces the unique SDF to be strictly positive in every state.
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Arrow, K.\ J.\ (1964). The role of securities in the optimal allocation of risk-bearing. \textit{Review of Economic Studies} 31.
+\end{description}
+}
+
+\end{document}

@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 5: Equilibrium and No Arbitrage}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Lectures 1 and 2 took asset prices as given and asked what the absence of arbitrage implies about them. The answer is that an SDF exists, and that it is unique in a complete market. Lectures 3 and 4 also took prices as given. They asked how an investor chooses consumption and a portfolio at those prices, and found that each investor's IMRS is an SDF. Neither approach explains where prices come from. \textbf{Equilibrium} does. In an equilibrium, prices are not given. They are determined together with the choices of every investor in the economy.
+
+\section{Equilibrium}
+
+Consider an economy with investors $i = 1, \dots, N$. Each investor has preferences and an endowment of assets or income. An \textbf{equilibrium} is a set of asset prices and a choice of consumption and portfolio for every investor such that
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item \textit{Investor Optimization.} Each investor's choice is optimal given the prices.
+  \item \textit{Market Clearing.} Demand equals supply in every market. In particular, the sum of investors' holdings of each asset equals its supply, and the sum of their consumption of each good equals its total production.
+\end{enumerate}
+Lectures 3 and 4 imposed Investor Optimization alone. That approach is known as \textbf{partial equilibrium}. A \textbf{full equilibrium} adds Market Clearing. Intuitively, a partial equilibrium takes prices as given, whereas a full equilibrium solves for the prices.
+
+\section{The Lucas Economy}
+
+We study equilibrium in the economy of Lucas (1978).
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textit{Time and asset.} Time is discrete, $t = 0, 1, 2, \dots$. A single \textit{tree} pays a dividend $y_t > 0$ in units of the consumption good at each date. The good is perishable, so it must be consumed when paid. One share of the tree is outstanding, and it trades at price $P_t$ after the dividend is paid.
+  \item \textit{Uncertainty.} Dividends follow a Markov process: the distribution of $y_{t+1}$ given all information at $t$ depends only on $y_t$. We write $\mathbb{E}_t[\cdot]$ for expectations conditional on the information at $t$.
+  \item \textit{Investor.} A single investor has standard preferences, as per Lecture 3, with discount factor $\delta \in (0,1)$ and a period utility function $u$ that is strictly increasing and strictly concave.\footnote{Lucas (1978) also assumes that $u$ is bounded and continuously differentiable and imposes regularity conditions on the dividend process. These conditions guarantee that an equilibrium exists and is unique.} The investor enters date $t$ holding $z_t$ shares, receives their dividends, and chooses consumption $c_t$ and the holding $z_{t+1}$ carried into $t+1$.
+\end{itemize}
+
+The investor's problem is
+\begin{equation}\label{eq:problem}
+\begin{aligned}
+  \max_{\{c_t,\, z_{t+1}\}_{t \ge 0}} \quad & \mathbb{E}_0\!\left[\sum_{t=0}^{\infty} \delta^t\,u(c_t)\right] \\
+  \text{s.t.} \quad & c_t + P_t\,z_{t+1} \le (y_t + P_t)\,z_t, \qquad c_t \ge 0, \qquad z_{t+1} \ge 0 \qquad \text{for every } t \ge 0.
+\end{aligned}
+\end{equation}
+The first constraint states that consumption plus the cost of the shares carried forward cannot exceed the dividends received plus the value of the shares held. The constraint $z_{t+1} \ge 0$ rules out short sales, which would otherwise let the investor borrow without limit.
+
+\subsection{Optimal Choice}
+
+Because $u$ is strictly increasing, the budget constraint in Problem~\eqref{eq:problem} holds with equality. Each share carried forward then lowers $c_t$ by $P_t$ and raises $c_{t+1}$ by $P_{t+1} + y_{t+1}$. When the holding and consumption are positive, the first-order condition with respect to $z_{t+1}$ is
+\begin{equation}\label{eq:euler}
+  P_t = \mathbb{E}_t\!\left[\delta\,\frac{u'(c_{t+1})}{u'(c_t)}\,\big(P_{t+1} + y_{t+1}\big)\right].
+\end{equation}
+Equation~\eqref{eq:euler} is the FTAP of Lecture 1 with the investor's IMRS as the SDF, as per Lecture 3. It holds at any prices at which the investor's holding and consumption are positive. It does not yet determine those prices.
+
+\subsection{Market Clearing}
+
+With one investor and one share outstanding, Market Clearing requires $z_{t+1} = 1$ for every $t$. The binding budget constraint of Problem~\eqref{eq:problem} then gives
+\begin{equation}\label{eq:clear}
+  c_t = (y_t + P_t)\cdot 1 - P_t \cdot 1 = y_t.
+\end{equation}
+Because $z_{t+1} = 1 > 0$ and $c_t = y_t > 0$, Equation~\eqref{eq:euler} holds. Substituting Equation~\eqref{eq:clear} into Equation~\eqref{eq:euler} gives
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;\Lambda_{t,t+1} = \delta\,\frac{u'(y_{t+1})}{u'(y_t)}\;}
+  \tag{EQ-SDF}\label{eq:eq-sdf}
+\end{equation}
+}
+
+The central finding is that equilibrium determines the SDF from primitives alone: the investor's preferences and the dividend process. Lectures 3 and 4 expressed the SDF through the investor's consumption, which they took as given. Here consumption is itself an outcome, and market clearing ties it to output.
+
+Equilibrium also determines the price. Applying Equation~\eqref{eq:euler} at $t+1, t+2, \dots$ and substituting forward gives
+\begin{equation}\label{eq:price}
+  P_t = \mathbb{E}_t\!\left[\sum_{k=1}^{\infty} \delta^k\,\frac{u'(y_{t+k})}{u'(y_t)}\,y_{t+k}\right],
+\end{equation}
+provided the discounted price $\mathbb{E}_t\big[\delta^K u'(y_{t+K})\,P_{t+K}\big]$ vanishes as $K \to \infty$.\footnote{This condition rules out \textit{bubbles}, that is, prices above the value of the dividends they entitle the holder to.} The tree's price is the value of all its future dividends, each valued at the equilibrium SDF of Equation~\eqref{eq:eq-sdf}. Because dividends are Markov, the right side of Equation~\eqref{eq:price} depends on the information at $t$ only through $y_t$. The equilibrium price is therefore a function of the current dividend, $P_t = p(y_t)$.
+
+\section{Many Investors}
+
+Equilibrium does not require a single investor. Suppose there are $N$ investors, $i = 1, \dots, N$. Investor $i$ has discount factor $\delta_i \in (0,1)$ and period utility $u_i$, strictly increasing and strictly concave. Investor $i$ enters date $0$ holding $z^i_0 \ge 0$ shares, with $\sum_{i=1}^{N} z^i_0 = 1$, and faces the constraints of Problem~\eqref{eq:problem} with consumption $c^i_t$ and holdings $z^i_t$. Suppose every investor's holding and consumption are positive. Investor Optimization then requires
+\begin{equation}\label{eq:euler-many}
+  P_t = \mathbb{E}_t\!\left[\delta_i\,\frac{u_i'(c^i_{t+1})}{u_i'(c^i_t)}\,\big(P_{t+1} + y_{t+1}\big)\right] \qquad \text{for every } i = 1, \dots, N.
+\end{equation}
+Market Clearing requires, at every date $t$,
+\begin{align}
+  \sum_{i=1}^{N} z^i_{t+1} &= 1, && \text{(shares)} \label{eq:clear-shares}\\
+  \sum_{i=1}^{N} c^i_t &= y_t. && \text{(goods)} \label{eq:clear-goods}
+\end{align}
+Equation~\eqref{eq:clear-shares} states that the investors together hold the one share outstanding. Equation~\eqref{eq:clear-goods} states that they together consume the dividend.\footnote{Equation~\eqref{eq:clear-goods} follows from Equation~\eqref{eq:clear-shares}. Summing the binding budget constraints over investors gives $\sum_i c^i_t = (y_t + P_t)\sum_i z^i_t - P_t \sum_i z^i_{t+1} = y_t$.} Investors may trade shares with each other, so no investor's consumption need equal the dividend. The price, the holdings, and the split of the dividend are determined jointly by Equations~\eqref{eq:euler-many}--\eqref{eq:clear-goods}.
+
+\section{Equilibrium Implies No Arbitrage}
+
+Equilibrium is a more restrictive solution concept than no arbitrage. In particular, every equilibrium price system admits no arbitrage. This is because an arbitrage opportunity requires no capital and raises consumption in some states without lowering it in other states. If equilibrium prices admitted an arbitrage, an investor who added the arbitrage portfolio to their equilibrium allocation would be strictly better off. This contradicts Investor Optimization, so such prices cannot be equilibrium prices.
+
+To see this more formally, consider a one-period investment: buy $\Delta z$ shares of the tree at $t$ and sell them at $t+1$, where $\Delta z$ may be negative. Its initial cost and subsequent payoff are
+\begin{equation}\label{eq:strategy}
+  \kappa_t = P_t\,\Delta z, \qquad X_{t+1} = (y_{t+1} + P_{t+1})\,\Delta z.
+\end{equation}
+Recall from Lecture 2 that such an investment is an arbitrage opportunity if
+\begin{enumerate}[label=(NA.\Roman*),leftmargin=*,align=left]
+  \item $\kappa_t \le 0$,
+  \item $X_{t+1} \ge 0$ with probability one, and
+  \item $\kappa_t < 0$ or $\Pr(X_{t+1} > 0) > 0$.
+\end{enumerate}
+
+If an investment is an arbitrage opportunity (i.e., it satisfies NA.I--NA.III), then by Market Clearing (i.e., Equation~\eqref{eq:clear-shares}), some investor $j$ holds at least $1/N$ shares. Investor $j$ can therefore add a small multiple $\varepsilon\,\Delta z$ of the investment without violating $z^j_{t+1} \ge 0$. By Equation~\eqref{eq:strategy}, investor $j$'s consumption becomes
+\begin{equation}\label{eq:deviation}
+  \tilde{c}^j_t = c^j_t - \varepsilon\,\kappa_t, \qquad \tilde{c}^j_{t+1} = c^j_{t+1} + \varepsilon\,X_{t+1}.
+\end{equation}
+By NA.I--NA.III and Equation~\eqref{eq:deviation}, neither consumption today nor consumption tomorrow falls, and at least one rises with positive probability:
+\begin{equation}\label{eq:better-c}
+  \tilde{c}^j_t \ge c^j_t, \qquad \tilde{c}^j_{t+1} \ge c^j_{t+1}, \qquad \Pr\big(\tilde{c}^j_t > c^j_t \ \text{or}\ \tilde{c}^j_{t+1} > c^j_{t+1}\big) > 0.
+\end{equation}
+Because investor utility is increasing in consumption (i.e., $u_j$ is strictly increasing), Equation~\eqref{eq:better-c} implies that investor $j$ is strictly better off, which contradicts Investor Optimization.
+
+No arbitrage requires only that no investor has a deviation that is profitable whatever their preferences. Equilibrium, however, requires additional structure (e.g., investors' preferences and endowments) and additional restrictions (e.g., market clearing).
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Lucas, R.\ E., Jr.\ (1978). Asset prices in an exchange economy. \textit{Econometrica} 46.
+\end{description}
+}
+
+\end{document}
