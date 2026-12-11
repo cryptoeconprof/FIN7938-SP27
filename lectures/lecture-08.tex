@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{needspace}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 8: Market Microstructure}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Most of the asset pricing literature takes information as given, abstracting from how trading incorporates that information into prices. The market microstructure literature departs from the traditional asset pricing literature and explicitly models how trading affects prices. This lecture considers the model of Kyle (1985) to demonstrate two insights arising from that framework:\footnote{The first insight holds in Kyle (1985) and many related models (e.g., Glosten and Milgrom, 1985; Easley and O'Hara, 1987), but not generically. For example, trading affects prices without private information when market makers are risk-averse (e.g., Grossman and Miller, 1988) and, in some settings, even when they are risk-neutral (e.g., Amihud and Mendelson, 1980).}
+\begin{itemize}[leftmargin=1.6em]
+  \item Trading does not affect prices in the absence of private information.
+  \item The extent of private information affects \textbf{price impact}, the sensitivity of prices to trading.
+\end{itemize}
+
+\section*{Economic Setting}
+
+A single asset has value $v \sim N(p_0, \Sigma_0)$, revealed after trading. An insider observes $v$ and submits an order $x$. Noise traders submit an aggregate order $u \sim N(0, \sigma_u^{2})$, independent of $v$. A competitive, risk-neutral market maker observes only the order flow, $y = x + u$, and sets the price
+\begin{equation}\label{eq:mm}
+  p(y) = \mathbb{E}[\,v \mid y\,].
+\end{equation}
+The insider chooses $x$ to maximize expected profit, $\mathbb{E}\big[(v - p(y))\,x \,\big|\, v\big]$. Since only the insider observes $v$, the variance $\Sigma_0$ measures the extent of private information.
+
+\section{Price Impact}
+
+We first derive the relationship between trading and the asset's price. Kyle (1985) conjectures an equilibrium in which the price is linear in order flow:
+\begin{equation}\label{eq:linear}
+  p(y) = \mu + \lambda\, y,
+\end{equation}
+where $\mu$ and $\lambda > 0$ are constants. In turn, the insider chooses $x$ to maximize expected profit as follows:
+\begin{equation}\label{eq:max}
+  \max_{x}\; \mathbb{E}\big[(v - p(y))\,x \,\big|\, v\big] = \max_{x}\; x\,(v - \mu - \lambda x),
+\end{equation}
+where the equality follows from Equation~\eqref{eq:linear}, $y = x + u$, and the fact that $u$ has mean zero and is independent of $v$.
+Direct verification establishes that the solution to Problem~\eqref{eq:max} is
+\begin{equation}\label{eq:insider}
+  x = \frac{v - \mu}{2\lambda}.
+\end{equation}
+Recall that $v$ and $u$ are independent and normal, and hence jointly normal. By Equation~\eqref{eq:insider}, the order flow $y$ is linear in $v$ and $u$, so $v$ and $y$ are also jointly normal. Since jointly normal variables have linear conditional expectations, the price in Equation~\eqref{eq:mm} is the best linear projection of $v$ on $y$. As with any best linear projection, its slope and intercept are
+\begin{equation}\label{eq:slope}
+  \lambda = \frac{\mathrm{Cov}(v, y)}{\mathrm{Var}(y)}, \qquad \mu = \mathbb{E}[v] - \lambda\, \mathbb{E}[y].
+\end{equation}
+Equations~\eqref{eq:insider} and~\eqref{eq:slope} together imply $\mu = p_0$ and $\lambda = \sqrt{\Sigma_0}/(2\sigma_u)$. The price impact function is therefore
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}
+  \boxed{\;p(y) = p_0 + \lambda\, y, \qquad \lambda = \frac{\sqrt{\Sigma_0}}{2\,\sigma_u}\;}
+  \tag{PI}\label{eq:pi}
+\end{equation}
+}
+
+Equation~\eqref{eq:pi} is the \textbf{price impact function}. Its slope, $\lambda$, is known as \textbf{Kyle's lambda} and measures price impact, the change in the price per unit of order flow.
+
+Intuitively, the market maker adjusts the price in response to order flow because part of the order flow comes from the insider. Importantly, that part reflects information that the market maker does not have, and the market maker internalizes this when setting the price. Crucially, the market maker cannot distinguish the insider's order from those of noise traders and thus responds only to the total order flow (i.e., Equation~\eqref{eq:pi}).
+
+\section{Price Impact Without Private Information}
+
+Recall the first insight, namely that trading does not affect prices in the absence of private information. As discussed, $\Sigma_0$ measures the extent of private information, so the absence of private information is equivalent to $\Sigma_0 = 0$. In turn, since $\Sigma_0 = 0$ means that $v = p_0$ with certainty, Equation~\eqref{eq:mm} directly implies the first insight:
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:constant}
+  \boxed{\;\Sigma_0 = 0 \;\implies\; \lambda = 0 \;\text{ and }\; p(y) = p_0 \;\text{ for every } y\;}
+\end{equation}
+}
+
+Intuitively, without private information, the insider knows nothing that the market maker does not, so all trading is uninformed, like that of noise traders. Order flow therefore carries no information about $v$ for the market maker to internalize, and the price does not respond to trading (i.e., Equation~\eqref{eq:constant}).
+
+\needspace{14\baselineskip}
+\section{Price Impact and Private Information}
+
+Recall the second insight, namely that the extent of private information affects price impact. As discussed, $\Sigma_0$ measures the extent of private information, and Kyle's lambda measures price impact. In turn, differentiating Kyle's lambda in Equation~\eqref{eq:pi} shows that price impact rises with the extent of private information:
+
+{\Large
+\setlength{\fboxrule}{0.8pt}%
+\setlength{\fboxsep}{12pt}%
+\begin{equation}\label{eq:comparative}
+  \boxed{\;\frac{\partial \lambda}{\partial \Sigma_0} = \frac{1}{4\,\sigma_u \sqrt{\Sigma_0}} > 0\;}
+\end{equation}
+}
+
+Intuitively, the market maker rationally internalizes the information that order flow conveys about $v$ (i.e., Equation~\eqref{eq:mm}). The more private information the insider holds, the further $v$ may lie from $p_0$. A given order flow therefore indicates a larger deviation of $v$ from $p_0$, and the market maker moves the price more in response (i.e., Equation~\eqref{eq:comparative}).
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Amihud, Y., and H.\ Mendelson (1980). Dealership market: Market-making with inventory. \textit{Journal of Financial Economics} 8.
+  \item Easley, D., and M.\ O'Hara (1987). Price, trade size, and information in securities markets. \textit{Journal of Financial Economics} 19.
+  \item Glosten, L.\ R., and P.\ R.\ Milgrom (1985). Bid, ask and transaction prices in a specialist market with heterogeneously informed traders. \textit{Journal of Financial Economics} 14.
+  \item Grossman, S.\ J., and M.\ H.\ Miller (1988). Liquidity and market structure. \textit{Journal of Finance} 43.
+  \item Kyle, A.\ S.\ (1985). Continuous auctions and insider trading. \textit{Econometrica} 53.
+\end{description}
+}
+
+\end{document}

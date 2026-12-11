@@ -11,6 +11,6 @@
 | 5. Equilibrium and No Arbitrage | [PDF](lecture-05.pdf) | [PDF](lecture-05-exercises.pdf) |
 | 6. Risk-Neutral Pricing | [PDF](lecture-06.pdf) | [PDF](lecture-06-exercises.pdf) |
 | 7. Credit and Equity Markets | [PDF](lecture-07.pdf) | [PDF](lecture-07-exercises.pdf) |
-| 8. Market Microstructure | Pending | Pending |
+| 8. Market Microstructure | [PDF](lecture-08.pdf) | Pending |
 
 See the [syllabus](../syllabus/syllabus.pdf) for the class schedule.
