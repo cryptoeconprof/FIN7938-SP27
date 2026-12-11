@@ -9,7 +9,7 @@
 | 3. Consumption-Based Asset Pricing | [PDF](lecture-03.pdf) | [PDF](lecture-03-exercises.pdf) |
 | 4. The Consumption CAPM | [PDF](lecture-04.pdf) | [PDF](lecture-04-exercises.pdf) |
 | 5. Equilibrium and No Arbitrage | [PDF](lecture-05.pdf) | [PDF](lecture-05-exercises.pdf) |
-| 6. Risk-Neutral Pricing | [PDF](lecture-06.pdf) | Pending |
+| 6. Risk-Neutral Pricing | [PDF](lecture-06.pdf) | [PDF](lecture-06-exercises.pdf) |
 | 7. Credit and Equity Markets | [PDF](lecture-07.pdf) | [PDF](lecture-07-exercises.pdf) |
 | 8. Market Microstructure | Pending | Pending |
 

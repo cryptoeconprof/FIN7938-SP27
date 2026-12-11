@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcounter{exercise}
+\newcommand{\exercise}{\refstepcounter{exercise}\par\medskip\textbf{Exercise~\theexercise.}\ }
+\newcommand{\Rf}{R^{f}_{t,t+1}}
+\DeclareMathOperator{\Corr}{Corr}
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 6: Exercises}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Lecture 6 showed that the risk-neutral probabilities price every asset without reference to investors' preferences. These exercises make the risk-neutral probabilities concrete in the simplest model in which they differ from the physical probabilities, the binomial model of Cox, Ross, and Rubinstein (1979). They then price a call option without reference to investors' preferences.
+
+\textbf{Setting.} A stock pays no cash flows and trades at price $P_t > 0$ at $t$. Its price at $t+1$ takes one of two values:
+\begin{equation}\label{eq:tree}
+  P_{t+1} =
+  \begin{cases}
+    u P_t & \text{with physical probability } \pi, \\
+    d P_t & \text{with physical probability } 1-\pi,
+  \end{cases}
+\end{equation}
+where $0 < d < u$ and $0 < \pi < 1$ are constants. We call the two outcomes the up state and the down state, and for any quantity $X$ known at $t+1$, we write $X^{u}$ and $X^{d}$ for its values in the up and down states. A risk-free asset has gross return $\Rf > 0$ from $t$ to $t+1$.
+
+\exercise\label{ex:sdf}
+The SDF must price both the stock and the risk-free asset. Determine the SDF. Is it unique?
+
+
+\exercise\label{ex:na}
+What restriction on $u$, $d$, and $\Rf$ must hold for the market to admit no arbitrage? When the restriction is violated, construct an arbitrage opportunity.
+
+
+\exercise\label{ex:q}
+Assume no arbitrage. Determine the risk-neutral probability of the up state, $q = \mathbb{Q}(P_{t+1} = uP_t)$. When is $q$ lower than $\pi$? Relate your answer to the stock's risk premium.
+
+
+\exercise\label{ex:replicate}
+A \textbf{replicating portfolio} for an asset is a portfolio whose payoff matches the asset's payoff state by state. Consider a European call option on the stock with strike $K > 0$ and maturity $t+1$. Construct a replicating portfolio for the call.
+
+
+\exercise\label{ex:price}
+Assume no arbitrage. What is the price $C_t$ of the call at $t$?
+
+
+\exercise\label{ex:elasticity}
+Consider a \textbf{contingent claim}, an asset whose payoff is determined by the price of another asset, called the underlying asset. The claim's \textbf{elasticity} is the proportional change in its price relative to the proportional change in the underlying asset's price:
+\begin{equation}\label{eq:elasticity}
+  \Omega_t = \frac{\partial C_t / C_t}{\partial P_t / P_t},
+\end{equation}
+where $C_t$ is the claim's price and $P_t$ is the underlying asset's price. Assume that the strike lies between the two possible values of the stock's price at $t+1$, $dP_t < K < uP_t$. Calculate the call's elasticity. Is the call more or less sensitive to movements in the stock's price than the stock itself?
+
+
+\section*{References}
+{\small
+\begin{description}[leftmargin=1.6em, labelindent=0pt, itemsep=0.1em, font=\normalfont]
+  \item Cox, J.\ C., S.\ A.\ Ross, and M.\ Rubinstein (1979). Option pricing: A simplified approach. \textit{Journal of Financial Economics} 7.
+\end{description}
+}
+
+\end{document}
