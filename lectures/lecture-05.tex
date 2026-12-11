@@ -38,7 +38,7 @@ We study equilibrium in the economy of Lucas (1978).
 
 \begin{itemize}[leftmargin=1.6em]
   \item \textit{Time and asset.} Time is discrete, $t = 0, 1, 2, \dots$. A single \textit{tree} pays a dividend $y_t > 0$ in units of the consumption good at each date. The good is perishable, so it must be consumed when paid. One share of the tree is outstanding, and it trades at price $P_t$ after the dividend is paid.
-  \item \textit{Uncertainty.} Dividends follow a Markov process: the distribution of $y_{t+1}$ given all information at $t$ depends only on $y_t$. We write $\mathbb{E}_t[\cdot]$ for expectations conditional on the information at $t$.
+  \item \textit{Uncertainty.} Dividends follow a time-homogeneous Markov process: the distribution of $y_{t+1}$ given all information at $t$ depends only on $y_t$. We write $\mathbb{E}_t[\cdot]$ for expectations conditional on the information at $t$.
   \item \textit{Investor.} A single investor has standard preferences, as per Lecture 3, with discount factor $\delta \in (0,1)$ and a period utility function $u$ that is strictly increasing and strictly concave.\footnote{Lucas (1978) also assumes that $u$ is bounded and continuously differentiable and imposes regularity conditions on the dividend process. These conditions guarantee that an equilibrium exists and is unique.} The investor enters date $t$ holding $z_t$ shares, receives their dividends, and chooses consumption $c_t$ and the holding $z_{t+1}$ carried into $t+1$.
 \end{itemize}
 
@@ -61,7 +61,7 @@ Equation~\eqref{eq:euler} is the FTAP of Lecture 1 with the investor's IMRS as t
 
 \subsection{Market Clearing}
 
-With one investor and one share outstanding, Market Clearing requires $z_{t+1} = 1$ for every $t$. The binding budget constraint of Problem~\eqref{eq:problem} then gives
+With one investor and one share outstanding, the investor enters date 0 holding the share, $z_0 = 1$, and Market Clearing requires $z_{t+1} = 1$ for every $t$. The binding budget constraint of Problem~\eqref{eq:problem} then gives
 \begin{equation}\label{eq:clear}
   c_t = (y_t + P_t)\cdot 1 - P_t \cdot 1 = y_t.
 \end{equation}
@@ -82,7 +82,7 @@ Equilibrium also determines the price. Applying Equation~\eqref{eq:euler} at $t+
 \begin{equation}\label{eq:price}
   P_t = \mathbb{E}_t\!\left[\sum_{k=1}^{\infty} \delta^k\,\frac{u'(y_{t+k})}{u'(y_t)}\,y_{t+k}\right],
 \end{equation}
-provided the discounted price $\mathbb{E}_t\big[\delta^K u'(y_{t+K})\,P_{t+K}\big]$ vanishes as $K \to \infty$.\footnote{This condition rules out \textit{bubbles}, that is, prices above the value of the dividends they entitle the holder to.} The tree's price is the value of all its future dividends, each valued at the equilibrium SDF of Equation~\eqref{eq:eq-sdf}. Because dividends are Markov, the right side of Equation~\eqref{eq:price} depends on the information at $t$ only through $y_t$. The equilibrium price is therefore a function of the current dividend, $P_t = p(y_t)$.
+provided the discounted price $\mathbb{E}_t\big[\delta^K u'(y_{t+K})\,P_{t+K}\big]$ vanishes as $K \to \infty$.\footnote{This condition rules out \textit{bubbles}, that is, prices above the value of the dividends they entitle the holder to.} The tree's price is the value of all its future dividends, each valued at the equilibrium SDF of Equation~\eqref{eq:eq-sdf}. Because dividends follow a time-homogeneous Markov process, the right side of Equation~\eqref{eq:price} depends on the information at $t$ only through $y_t$. The equilibrium price is therefore a function of the current dividend, $P_t = p(y_t)$.
 
 \section{Many Investors}
 
@@ -95,7 +95,7 @@ Market Clearing requires, at every date $t$,
   \sum_{i=1}^{N} z^i_{t+1} &= 1, && \text{(shares)} \label{eq:clear-shares}\\
   \sum_{i=1}^{N} c^i_t &= y_t. && \text{(goods)} \label{eq:clear-goods}
 \end{align}
-Equation~\eqref{eq:clear-shares} states that the investors together hold the one share outstanding. Equation~\eqref{eq:clear-goods} states that they together consume the dividend.\footnote{Equation~\eqref{eq:clear-goods} follows from Equation~\eqref{eq:clear-shares}. Summing the binding budget constraints over investors gives $\sum_i c^i_t = (y_t + P_t)\sum_i z^i_t - P_t \sum_i z^i_{t+1} = y_t$.} Investors may trade shares with each other, so no investor's consumption need equal the dividend. The price, the holdings, and the split of the dividend are determined jointly by Equations~\eqref{eq:euler-many}--\eqref{eq:clear-goods}.
+Equation~\eqref{eq:clear-shares} states that the investors together hold the one share outstanding. Equation~\eqref{eq:clear-goods} states that they together consume the dividend.\footnote{Equation~\eqref{eq:clear-goods} follows from Equation~\eqref{eq:clear-shares}. Summing the binding budget constraints over investors gives $\sum_i c^i_t = (y_t + P_t)\sum_i z^i_t - P_t \sum_i z^i_{t+1} = y_t$.} Investors may trade shares with each other, so no investor's consumption need equal the dividend. The price, the holdings, and each investor's consumption are determined jointly by each investor's binding budget constraint in Problem~\eqref{eq:problem} and Equations~\eqref{eq:euler-many}--\eqref{eq:clear-goods}.
 
 \section{Equilibrium Implies No Arbitrage}
 
