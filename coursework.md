@@ -23,7 +23,7 @@ For articles that require a subscription, see [UF Libraries’ off-campus access
 
 ## Referee report
 
-Write an individual report on [Fuchs, Fukuda, and Neuhann (2026), *Demand-System Asset Pricing: Theoretical Foundations*](https://websfukuda.com/wp-content/uploads/2026/10/FFN_demand_2026_10_11.pdf). The report is due February 14, 2027.
+Write an individual report on [Fuchs, Fukuda, and Neuhann (2026), *Demand-System Asset Pricing: Theoretical Foundations*](referee-report/fuchs-fukuda-neuhann-2026-demand-system-asset-pricing.pdf), following the [referee invitation letter](referee-report/referee-report-invitation.pdf). The report is due February 14, 2027.
 
 ## Research paper and presentation
 
