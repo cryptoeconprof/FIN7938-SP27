@@ -30,7 +30,7 @@ Continuous-time models are common in finance, particularly in the study of how a
 \begin{equation}\label{eq:dyn}
   x_{t+\delta} - x_t = \mu\,\delta + \sigma^{A}\,(B_{t+\delta} - B_t),
 \end{equation}
-where the drift $\mu$ and the asset volatility $\sigma^{A} > 0$ are constants. The change in log asset value over any interval of length $\delta$ is therefore normally distributed with mean $\mu\delta$ and variance $(\sigma^{A})^{2}\delta$, independent of all information at the start of the interval. The firm's equity has price $E_t = E(A_t) > 0$, so that the log price of equity is a function of the log asset value:
+where the drift $\mu$ and the asset volatility $\sigma^{A} > 0$ are constants. The change in log asset value over any interval of length $\delta$ is therefore normally distributed with mean $\mu\delta$ and variance $(\sigma^{A})^{2}\delta$, independent of all information at the start of the interval. The firm's equity has price $E_t = E(A_t) > 0$ for an increasing function $E$, so that the log price of equity is a function of the log asset value:
 \begin{equation}\label{eq:log-equity}
   \ln E_t = f(x_t), \qquad f(x) = \ln E\big(e^{x}\big),
 \end{equation}
