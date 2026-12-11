@@ -27,4 +27,4 @@ Write an individual report on [Fuchs, Fukuda, and Neuhann (2026), *Demand-System
 
 ## Research paper and presentation
 
-Develop a consumption-based asset pricing model for perpetual futures, tokenized stocks, or prediction markets. Students on the same topic work together, with at most two students per topic. The model should be consistent with asset pricing foundations and yield testable implications. The paper and the presentation slides are due by 11:59 PM ET on February 21, 2027, and presentations are February 24, 2027.
+Write a theory paper on asset pricing dynamics in perpetual futures, tokenized stocks, or prediction markets. Students on the same topic work together, with at most two students per topic. The paper must propose a well-defined model, solve it rigorously, contribute beyond the existing literature, and derive testable implications. The paper and the presentation slides are due by 11:59 PM ET on February 21, 2027, and presentations are February 24, 2027.
