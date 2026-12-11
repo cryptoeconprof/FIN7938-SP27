@@ -10,7 +10,7 @@ Asset Pricing Theory, Spring 2027. University of Florida PhD finance course taug
 
 ## Use the course assistant
 
-Clone the repository and open the `FIN7938-SP27` folder in Codex.
+Clone the repository and open the `FIN7938-SP27` folder in Codex or Claude.
 
 ```sh
 git clone https://github.com/cryptoeconprof/FIN7938-SP27.git
