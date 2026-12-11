@@ -41,7 +41,7 @@ We now define the \textbf{risk-neutral measure}, denoted $\mathbb{Q}$. Condition
 \begin{equation}\label{eq:q-def}
   \mathbb{Q}(A) = \mathbb{E}_t\big[R^{f}_{t,t+1}\Lambda_{t,t+1}\,\mathbf{1}_A\big].
 \end{equation}
-Note that $\mathbb{Q}$ is a valid probability measure. It assigns positive probability to every event of positive physical probability because $R^{f}_{t,t+1}\Lambda_{t,t+1} > 0$, and Equations~\eqref{eq:rf} and~\eqref{eq:q-def} imply that it assigns probability one to the set of all outcomes.
+Note that $\mathbb{Q}$ is a valid probability measure. It assigns positive probability to every event of positive physical probability because $R^{f}_{t,t+1}\Lambda_{t,t+1} > 0$, and Equations~\eqref{eq:rf} and~\eqref{eq:q-def} imply that it assigns probability one to the set of all outcomes. 
 As with any probability measure, $\mathbb{Q}$ defines an expectation. For a payoff $X$ known at $t+1$, the expectation of $X$ under $\mathbb{Q}$ is
 \begin{equation}\label{eq:q-exp}
   \mathbb{E}^{\mathbb{Q}}_t[X] = \int X \, d\mathbb{Q},
@@ -176,7 +176,7 @@ Equation~\eqref{eq:p-dyn-q} has the form of Equation~\eqref{eq:q-dyn}, so the te
 \end{equation}
 }
 
-Equation~\eqref{eq:girsanov} shows how the risk-neutral measure incorporates the pricing of risk. Relative to the physical probabilities, $\mathbb{Q}$ lowers the asset's drift by $\sigma_t\lambda_t$, the product of the \textbf{quantity of risk} the asset carries, $\sigma_t$, and the price of that risk, $\lambda_t$. Under $\mathbb{Q}$, an asset's expected payoff therefore falls with both the quantity of risk it carries and the price of that risk.
+Equation~\eqref{eq:girsanov} shows how the risk-neutral measure incorporates the pricing of risk. Relative to the physical probabilities, $\mathbb{Q}$ lowers the asset's drift by $\sigma_t\lambda_t$, the product of the \textbf{quantity of risk} the asset carries, $\sigma_t$, and the price of that risk, $\lambda_t$.
 
 \section*{References}
 {\small
