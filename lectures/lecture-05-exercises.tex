@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\newcounter{exercise}
+\newcommand{\exercise}{\refstepcounter{exercise}\par\medskip\textbf{Exercise~\theexercise.}\ }
+
+\begin{document}
+
+\begin{center}
+  {\large Asset Pricing Theory}\\[0.25em]
+  {\large Professor Fahad Saleh}\\[0.25em]
+  \bigskip
+  {\Large\bfseries Lecture 5: Exercises}\\[0.35em]
+\end{center}
+
+\vspace{0.5em}
+
+Lectures 3 and 4 showed that each investor's IMRS is an SDF. The price of an asset therefore reflects each individual investor's valuation. However, the asset has a single market price, the same for each investor. These exercises rely upon the equilibrium concept of Lecture 5 to demonstrate how a single price can be consistent with different investor valuations. To do so, we study a simple economy with two investors. They start in autarky, each consuming their own endowment. We then let them trade a bond and ask how its price, the investors' choices, and their SDFs adjust.
+
+\textbf{Setting.} There are two dates, $t = 0, 1$. At $t = 1$ one of $S$ states occurs, and state $s$ occurs with probability $\pi_s > 0$. Two investors, $i = 1, 2$, have log utility with a common discount factor $\delta > 0$:
+\begin{equation}\label{eq:utility}
+  U_i = \ln c^i_0 + \delta\,\mathbb{E}\big[\ln c^i_1\big].
+\end{equation}
+Investor $i$ is endowed with $e^i_0 > 0$ units of the good at $t = 0$, and the endowment grows by the factor $g^i_{0,1}(s) > 0$ in state $s$, so investor $i$ is endowed with $e^i_1(s) = g^i_{0,1}(s)\,e^i_0$ units at $t = 1$. Investor 1's endowment grows more than investor 2's in every state:
+\begin{equation}\label{eq:growth}
+  g^1_{0,1}(s) > g^2_{0,1}(s) \qquad \text{for every } s.
+\end{equation}
+The only traded asset is a risk-free bond that pays $1$ in every state at $t = 1$. The bond is in zero net supply and trades at price $q$ at $t = 0$. Investor $i$ buys $b_i$ bonds, where $b_i < 0$ means borrowing. Investor $i$'s IMRS is $\Lambda^{i}_{0,1}(s) = \delta\,c^i_0 / c^i_1(s)$.
+
+\exercise\label{ex:autarky}
+\textit{Autarky.} Suppose first that the investors do not trade, so that each investor consumes their own endowment (a situation known as autarky). For each investor, find the IMRS in each state. Are the two investors' IMRSs ordered? If so, how?
+
+
+\exercise\label{ex:autarky-price}
+\textit{Autarky prices.} For each investor, find the bond price $q^i$ at which the investor chooses not to trade. What is the ordering of $q^1$ and $q^2$?
+
+
+\exercise\label{ex:equilibrium}
+Now consider an equilibrium in which the investors trade the bond with each other. How does the equilibrium bond price compare with $q^1$ and $q^2$? How does each investor's SDF price the bond in equilibrium? Are the two investors' SDFs identical in general?
+
+
+\exercise\label{ex:complete}
+Now suppose that, for every state $s$, the investors can also trade a security that pays $1$ in state $s$ and nothing in any other state (an Arrow security). The market is then complete. In equilibrium, compute the expected squared difference between the two investors' SDFs, $\mathbb{E}\big[(\Lambda^{1}_{0,1} - \Lambda^{2}_{0,1})^2\big]$. Interpret your answer economically.
+
+
+\end{document}
