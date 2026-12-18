@@ -23,8 +23,8 @@ For articles that require a subscription, see [UF Libraries’ off-campus access
 
 ## Referee report
 
-Write an individual report on [Fuchs, Fukuda, and Neuhann (2026), *Demand-System Asset Pricing: Theoretical Foundations*](referee-report/fuchs-fukuda-neuhann-2026-demand-system-asset-pricing.pdf), following the [referee invitation letter](referee-report/referee-report-invitation.pdf). The report is due by 11:59 PM ET on February 14, 2027.
+Write an individual report on [Fuchs, Fukuda, and Neuhann (2026), *Demand-System Asset Pricing: Theoretical Foundations*](referee-report/fuchs-fukuda-neuhann-2026-demand-system-asset-pricing.pdf), following the [referee invitation letter](referee-report/referee-report-invitation.pdf). The report is due by 11:59 PM ET on February 15, 2027.
 
 ## Research paper and presentation
 
-Write a theory paper on asset pricing dynamics in perpetual futures, tokenized stocks, or prediction markets. Students on the same topic work together, with at most three students per topic. The paper must propose a well-defined model, solve it rigorously, contribute beyond the existing literature, and derive testable implications. The paper and the presentation slides are due by 11:59 PM ET on February 21, 2027, and presentations are February 24, 2027.
+Write a theory paper on asset pricing dynamics in perpetual futures, tokenized stocks, or prediction markets. Students on the same topic work together, with at most three students per topic. The paper must propose a well-defined model, solve it rigorously, contribute beyond the existing literature, and derive testable implications. The paper and the presentation slides are due by 11:59 PM ET on February 22, 2027, and presentations are February 23, 2027.
